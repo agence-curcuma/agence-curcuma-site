@@ -68,12 +68,16 @@ var CONFIG = {
                       dates: '8 et 9 avril 2027',     montant: 'CHF 1050.–', jours: [1, 2] },
     AGENTIQUE     : { libelle: 'IA agentique et automatisation (1 jour)',
                       dates: '10 avril 2027',         montant: 'CHF 550.–',  jours: [3] },
-    /* Tarif spécial réservé aux participants de l'édition de mai 2026
-       (case à cocher du formulaire). À vérifier à la main : la
-       notification l'indique. */
+    /* Tarif spécial réservé aux participants de l'édition de mai 2026 :
+       appliqué automatiquement quand l'adresse e-mail figure dans l'onglet
+       ANCIENS_SHEET_NAME de la feuille (jamais sur simple demande du site). */
     AGENTIQUE_ANCIEN : { libelle: 'IA agentique et automatisation (1 jour), tarif participants mai 2026',
                       dates: '10 avril 2027',         montant: 'CHF 485.–',  jours: [3] }
   },
+
+  /* Onglet de la feuille listant les adresses des anciens participants
+     (colonne A). Gardé dans la feuille et non dans ce code, qui est public. */
+  ANCIENS_SHEET_NAME : 'Anciens participants',
 
   /* --- Liste de diffusion (prochaine édition) --------------------------- */
   /* Fichier Google Sheets « Liste de diffusion — Formation IA (printemps 2027) »
@@ -161,6 +165,11 @@ function doPost(e) {
       session      : nettoyer_(data.session, 60) || CONFIG.SESSION_ID,
       formule      : codeFormule_(data.formule)
     };
+    /* Tarif anciens : décidé ici, d'après l'adresse e-mail, jamais d'après
+       ce qu'envoie le navigateur. */
+    if (inscr.formule === 'AGENTIQUE' || inscr.formule === 'AGENTIQUE_ANCIEN') {
+      inscr.formule = estAncien_(inscr.email) ? 'AGENTIQUE_ANCIEN' : 'AGENTIQUE';
+    }
 
     if (!inscr.prenom || !inscr.nom) {
       return json_({ status: 'ERREUR', message: 'Le prénom et le nom sont obligatoires.' });
@@ -338,6 +347,20 @@ function getSheet_() {
  * LISTE_ATTENTE ne consomme pas de place.
  */
 /* --- Formules et places par jour ------------------------------------------ */
+
+/** Vrai si l'adresse figure dans l'onglet des anciens participants. */
+function estAncien_(email) {
+  try {
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONFIG.ANCIENS_SHEET_NAME);
+    if (!sh || sh.getLastRow() < 2) return false;
+    var cible = String(email || '').trim().toLowerCase();
+    var vals = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();
+    for (var i = 0; i < vals.length; i++) {
+      if (String(vals[i][0] || '').trim().toLowerCase() === cible) return true;
+    }
+  } catch (e) {}
+  return false;
+}
 
 /** Code de formule valide (sinon la formule par défaut). */
 function codeFormule_(v) {
@@ -608,7 +631,7 @@ function resumeAdmin_(inscr, statut, actives, ligne) {
     'Entreprise : ' + (inscr.entreprise || '—'),
     'Newsletter : ' + inscr.newsletter,
     'Formule    : ' + formule_(inscr.formule).libelle + ' / ' + formule_(inscr.formule).montant,
-    (inscr.formule === 'AGENTIQUE_ANCIEN' ? '⚠️ Tarif participants mai 2026 : vérifier que la personne a bien suivi l\'édition de mai.' : ''),
+    (inscr.formule === 'AGENTIQUE_ANCIEN' ? 'Adresse reconnue dans « ' + CONFIG.ANCIENS_SHEET_NAME + ' » : tarif participants mai 2026 appliqué.' : ''),
     '',
     'Attentes :',
     (inscr.attentes || '—'),
