@@ -65,8 +65,13 @@ var CONFIG = {
     COMPLET       : { libelle: 'Formation complète (3 jours)',
                       dates: '8, 9 et 10 avril 2027', montant: 'CHF 1450.–', jours: [1, 2, 3] },
     IA_GENERATIVE : { libelle: 'IA générative (2 jours)',
-                      dates: '8 et 9 avril 2027',     montant: 'CHF 965.–',  jours: [1, 2] },
+                      dates: '8 et 9 avril 2027',     montant: 'CHF 1050.–', jours: [1, 2] },
     AGENTIQUE     : { libelle: 'IA agentique et automatisation (1 jour)',
+                      dates: '10 avril 2027',         montant: 'CHF 550.–',  jours: [3] },
+    /* Tarif spécial réservé aux participants de l'édition de mai 2026
+       (case à cocher du formulaire). À vérifier à la main : la
+       notification l'indique. */
+    AGENTIQUE_ANCIEN : { libelle: 'IA agentique et automatisation (1 jour), tarif participants mai 2026',
                       dates: '10 avril 2027',         montant: 'CHF 485.–',  jours: [3] }
   },
 
@@ -603,6 +608,7 @@ function resumeAdmin_(inscr, statut, actives, ligne) {
     'Entreprise : ' + (inscr.entreprise || '—'),
     'Newsletter : ' + inscr.newsletter,
     'Formule    : ' + formule_(inscr.formule).libelle + ' / ' + formule_(inscr.formule).montant,
+    (inscr.formule === 'AGENTIQUE_ANCIEN' ? '⚠️ Tarif participants mai 2026 : vérifier que la personne a bien suivi l\'édition de mai.' : ''),
     '',
     'Attentes :',
     (inscr.attentes || '—'),

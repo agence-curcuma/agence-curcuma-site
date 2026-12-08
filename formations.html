@@ -268,6 +268,7 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
 .enroll__a{margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;}
 .enroll__note{font-size:.8rem;color:var(--faint-on-navy);max-width:46ch;}
 
+.consent[hidden]{display:none;}
 .formules{border:0;padding:0;margin:0 0 1.6rem;display:grid;gap:.7rem;}
 .formules legend{font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.6rem;}
 .fopt{display:flex;gap:.9rem;align-items:flex-start;padding:1rem 1.1rem;border:2px solid var(--navy-700);border-radius:var(--r-sm);background:var(--navy-900);cursor:pointer;transition:border-color .25s var(--ease),box-shadow .25s var(--ease);}
@@ -741,9 +742,12 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
                jour par jour. Ne pas renommer les valeurs sans modifier Code.gs. -->
           <fieldset class="formules">
             <legend>Votre formule</legend>
-            <label class="fopt"><input type="radio" name="formule" value="COMPLET" data-dates="8, 9 et 10 avril 2027" data-montant="CHF 1450.–" checked /><span class="fopt__b"><span class="fopt__t">Formation complète / 3 jours</span><span class="fopt__p">CHF 1450.–</span><span class="fopt__d">Jeudi 8, vendredi 9 et samedi 10 avril 2027</span></span></label>
-            <label class="fopt"><input type="radio" name="formule" value="IA_GENERATIVE" data-dates="8 et 9 avril 2027" data-montant="CHF 965.–" /><span class="fopt__b"><span class="fopt__t">IA générative / 2 jours</span><span class="fopt__p">CHF 965.–</span><span class="fopt__d">Jeudi 8 et vendredi 9 avril 2027 : bien formuler ses demandes, créer images, vidéos et sons</span></span></label>
-            <label class="fopt"><input type="radio" name="formule" value="AGENTIQUE" data-dates="10 avril 2027" data-montant="CHF 485.–" /><span class="fopt__b"><span class="fopt__t">IA agentique et automatisation / 1 jour</span><span class="fopt__p">CHF 485.–</span><span class="fopt__d">Samedi 10 avril 2027 : automatiser vos tâches répétitives</span></span></label>
+            <label class="fopt"><input type="radio" name="formule" value="COMPLET" data-dates="8, 9 et 10 avril 2027" data-montant="CHF 1450.–" checked /><span class="fopt__b"><span class="fopt__t">Formation complète / 3 jours</span><span class="fopt__p">CHF 1450.–</span><span class="fopt__d">Jeudi 8, vendredi 9 et samedi 10 avril 2027 / CHF 150.– de moins que les deux modules séparés</span></span></label>
+            <label class="fopt"><input type="radio" name="formule" value="IA_GENERATIVE" data-dates="8 et 9 avril 2027" data-montant="CHF 1050.–" /><span class="fopt__b"><span class="fopt__t">IA générative / 2 jours</span><span class="fopt__p">CHF 1050.–</span><span class="fopt__d">Jeudi 8 et vendredi 9 avril 2027 : bien formuler ses demandes, créer images, vidéos et sons</span></span></label>
+            <label class="fopt"><input type="radio" name="formule" value="AGENTIQUE" data-dates="10 avril 2027" data-montant="CHF 550.–" /><span class="fopt__b"><span class="fopt__t">IA agentique et automatisation / 1 jour</span><span class="fopt__p" id="agt-prix">CHF 550.–</span><span class="fopt__d">Samedi 10 avril 2027 : automatiser vos tâches répétitives</span></span></label>
+            <!-- Tarif spécial anciens : visible seulement si le module du samedi est choisi.
+                 Coché, le formulaire envoie la formule AGENTIQUE_ANCIEN (CHF 485.–). -->
+            <label class="consent" id="ancien-wrap" for="ancien" hidden style="margin-top:.2rem;"><input type="checkbox" id="ancien" /><span>J'ai participé à la formation de mai 2026 : je bénéficie du tarif spécial de CHF 485.– au lieu de CHF 550.–.</span></label>
             <p class="enroll__note" style="max-width:none;margin-top:.3rem;">Repas de midi, boissons et cafés inclus chaque jour.</p>
           </fieldset>
 
@@ -1089,12 +1093,28 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
   function setupEnroll(f){
     var zone=$('#enroll-zone');if(!zone||!f)return;
     var form=$('#enroll-form'),msg=$('#fmsg');
+    /* Formule envoyée au script : le module du samedi avec la case
+       « participants de mai 2026 » devient AGENTIQUE_ANCIEN (CHF 485.–). */
+    function formuleChoisie(){
+      var ch=form?$('input[name="formule"]:checked',form):null,v=ch?ch.value:'COMPLET';
+      var anc=form?$('#ancien',form):null;
+      return (v==='AGENTIQUE'&&anc&&anc.checked)?'AGENTIQUE_ANCIEN':v;
+    }
+    /* La case « participants de mai 2026 » n'apparaît qu'avec le module du samedi. */
+    if(form&&!form.dataset.fcw){form.dataset.fcw='1';
+      var syncAncien=function(){var w=$('#ancien-wrap',form),ch=$('input[name="formule"]:checked',form);
+        if(!w)return;var on=ch&&ch.value==='AGENTIQUE';w.hidden=!on;if(!on){var c=$('#ancien',form);if(c)c.checked=false;}};
+      [].forEach.call(form.querySelectorAll('input[name="formule"]'),function(r){r.addEventListener('change',syncAncien);});
+      syncAncien();}
     function showTpl(id){var tpl=$(id);if(tpl){
       /* Formule choisie : ses dates et son montant remplacent ceux du message. */
       var ch=form?$('input[name="formule"]:checked',form):null;
+      var anc=form?$('#ancien',form):null;
+      var vals=ch?{dates:ch.getAttribute('data-dates'),montant:ch.getAttribute('data-montant')}:null;
+      if(vals&&ch.value==='AGENTIQUE'&&anc&&anc.checked)vals.montant='CHF 485.–';
       zone.innerHTML='';zone.appendChild(tpl.content.cloneNode(true));
       if(ch){[].forEach.call(zone.querySelectorAll('[data-f]'),function(el){
-        var v=ch.getAttribute('data-'+el.getAttribute('data-f'));if(v)el.textContent=v;});}
+        var v=vals[el.getAttribute('data-f')];if(v)el.textContent=v;});}
       zone.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});}}
     /* Bascule manuelle « full:true » dans le bloc FORMATIONS : ferme le
        formulaire même si le backend est encore joignable. */
@@ -1171,7 +1191,7 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
         newsletter:(($('#newsletter',form)||{}).checked)?'oui':'non',
         consentement:(cgv&&cgv.checked)?'oui':'non',
         session:(($('input[name="session"]',form)||{}).value||''),
-        formule:(($('input[name="formule"]:checked',form)||{}).value||'COMPLET'),
+        formule:formuleChoisie(),
         site_web:''                          /* honeypot, toujours vide ici */
       };
 
