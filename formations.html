@@ -268,6 +268,19 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
 .enroll__a{margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;}
 .enroll__note{font-size:.8rem;color:var(--faint-on-navy);max-width:46ch;}
 
+.formules{border:0;padding:0;margin:0 0 1.6rem;display:grid;gap:.7rem;}
+.formules legend{font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.6rem;}
+.fopt{display:flex;gap:.9rem;align-items:flex-start;padding:1rem 1.1rem;border:2px solid var(--navy-700);border-radius:var(--r-sm);background:var(--navy-900);cursor:pointer;transition:border-color .25s var(--ease),box-shadow .25s var(--ease);}
+.fopt:hover{border-color:rgba(242,255,73,.5);}
+.fopt:has(input:checked){border-color:var(--yellow);box-shadow:0 0 0 3px rgba(242,255,73,.18);}
+.fopt input{appearance:none;flex:0 0 auto;width:20px;height:20px;margin-top:.15rem;border-radius:50%;border:2px solid rgba(247,241,227,.45);cursor:pointer;}
+.fopt input:checked{border-color:var(--yellow);background:radial-gradient(circle,var(--yellow) 0 45%,transparent 50%);}
+.fopt input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;}
+.fopt__b{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;}
+.fopt__t{color:#fff;font-weight:700;}
+.fopt__p{color:var(--yellow);font-weight:800;white-space:nowrap;}
+.fopt__d{flex-basis:100%;font-size:.88rem;color:var(--cream-on-navy);}
+
 /* Case de consentement newsletter (distincte de l'inscription) */
 .consent{display:flex;gap:.7rem;align-items:flex-start;margin-top:1.2rem;cursor:pointer;
   font-size:.9rem;color:var(--cream-on-navy);line-height:1.5;max-width:60ch;}
@@ -504,7 +517,7 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
       <button class="fcard" type="button" aria-expanded="false" aria-controls="panel-certifiante" data-panel="certifiante">
         <span class="fcard__b">Certifiée CREA / inscriptions ouvertes</span>
         <span class="fcard__t">Formation certifiante IA générative</span>
-        <span class="fcard__m">3 jours / 8, 9 et 10 avril 2027 / 20 personnes max. / Delémont</span>
+        <span class="fcard__m">3 jours ou un module / 8, 9 et 10 avril 2027 / Delémont</span>
         <span class="fcard__d">Pour les professionnel·le·s qui veulent créer des visuels et des processus de travail avec l'IA générative, avec un expert et conférencier IA.</span>
         <span class="fcard__c">Découvrir la formation <span class="arw" aria-hidden="true">↓</span></span>
       </button>
@@ -693,24 +706,16 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
     <div style="margin-bottom:2rem;" data-a>
       <p class="kicker" style="color:var(--navy);">Inscriptions</p>
       <h2>Inscription à la <em>formation</em></h2>
-      <p class="lead" style="margin-top:1rem;color:var(--ink-soft);">Les inscriptions sont ouvertes pour la session des 8, 9 et 10 avril 2027 au Campus StrateJ, à Delémont. 20 places.</p>
-      <!-- Anciens participants (édition de mai 2026) : la 3e journée seule,
-           au prorata (CHF 1450.– / 3). Inscription par e-mail, hors formulaire. -->
-      <p style="margin-top:.8rem;color:var(--ink-soft);">Vous avez suivi l'édition de mai 2026&nbsp;? La 3e journée du samedi 10 avril, consacrée à l'IA agentique et à l'automatisation, vous est ouverte seule pour CHF 485.–, repas inclus. <a href="mailto:eve@agence-curcuma.ch?subject=Journ%C3%A9e%20du%2010%20avril%20-%20ancien%20participant" style="color:inherit;text-decoration:underline;">Écrivez-moi</a> pour réserver votre place.</p>
+      <p class="lead" style="margin-top:1rem;color:var(--ink-soft);">Les inscriptions sont ouvertes pour la session des 8, 9 et 10 avril 2027 au Campus StrateJ, à Delémont. 20 places par jour.</p>
+      <p style="margin-top:.8rem;color:var(--ink-soft);">Vous pouvez suivre les trois jours, ou seulement le module qui vous intéresse&nbsp;: les deux jours d'IA générative, ou la journée d'IA agentique et d'automatisation.</p>
     </div>
 
     <div id="enroll-zone" data-a data-d="1">
       <div class="enroll">
         <div class="enroll__h">
-          <strong>Session IA générative (3 jours)</strong>
-          <span class="enroll__seats">8, 9 et 10 avril 2027 / Delémont</span>
+          <strong>Formation IA / avril 2027</strong>
+          <span class="enroll__seats">Campus StrateJ / Delémont</span>
         </div>
-
-        <p class="enroll__price">
-          <span class="amt">CHF 1450.–</span>
-          <span class="per">par personne, pour les 3 jours</span>
-          <span class="inc"><b>Inclus :</b> les repas de midi, les boissons et les cafés pendant toute la durée de la formation.</span>
-        </p>
 
         <!-- ================================================================
              FORMULAIRE D'INSCRIPTION → GOOGLE APPS SCRIPT / GOOGLE SHEETS
@@ -731,12 +736,23 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
              Ne pas les renommer sans modifier aussi Code.gs.
              ================================================================ -->
         <form id="enroll-form" novalidate method="post" action="#">
+          <!-- Choix de la formule : le code (value) est lu par Code.gs
+               (CONFIG.FORMULES), qui calcule le montant et compte les places
+               jour par jour. Ne pas renommer les valeurs sans modifier Code.gs. -->
+          <fieldset class="formules">
+            <legend>Votre formule</legend>
+            <label class="fopt"><input type="radio" name="formule" value="COMPLET" data-dates="8, 9 et 10 avril 2027" data-montant="CHF 1450.–" checked /><span class="fopt__b"><span class="fopt__t">Formation complète / 3 jours</span><span class="fopt__p">CHF 1450.–</span><span class="fopt__d">Jeudi 8, vendredi 9 et samedi 10 avril 2027</span></span></label>
+            <label class="fopt"><input type="radio" name="formule" value="IA_GENERATIVE" data-dates="8 et 9 avril 2027" data-montant="CHF 965.–" /><span class="fopt__b"><span class="fopt__t">IA générative / 2 jours</span><span class="fopt__p">CHF 965.–</span><span class="fopt__d">Jeudi 8 et vendredi 9 avril 2027 : bien formuler ses demandes, créer images, vidéos et sons</span></span></label>
+            <label class="fopt"><input type="radio" name="formule" value="AGENTIQUE" data-dates="10 avril 2027" data-montant="CHF 485.–" /><span class="fopt__b"><span class="fopt__t">IA agentique et automatisation / 1 jour</span><span class="fopt__p">CHF 485.–</span><span class="fopt__d">Samedi 10 avril 2027 : automatiser vos tâches répétitives</span></span></label>
+            <p class="enroll__note" style="max-width:none;margin-top:.3rem;">Repas de midi, boissons et cafés inclus chaque jour.</p>
+          </fieldset>
+
           <div class="fg">
             <div class="fld"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" autocomplete="given-name" required placeholder="Camille" /></div>
             <div class="fld"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="family-name" required placeholder="Rossier" /></div>
             <div class="fld fld--full"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="camille@entreprise.ch" /></div>
             <div class="fld fld--full"><label for="entreprise">Entreprise / activité (facultatif)</label><input id="entreprise" name="entreprise" type="text" autocomplete="organization" placeholder="Nom de votre PME" /></div>
-            <div class="fld fld--full"><label for="message">Vos attentes (facultatif)</label><textarea id="message" name="attentes" rows="3" placeholder="Ce que vous aimeriez pouvoir faire après ces 3 jours…"></textarea></div>
+            <div class="fld fld--full"><label for="message">Vos attentes (facultatif)</label><textarea id="message" name="attentes" rows="3" placeholder="Ce que vous aimeriez pouvoir faire après la formation…"></textarea></div>
           </div>
 
           <!-- Acceptation des conditions générales : obligatoire, et distincte
@@ -745,7 +761,7 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
                visible au moment de l'engagement, pas seulement dans le PDF. -->
           <label class="consent consent--req" for="cgv">
             <input type="checkbox" id="cgv" name="consentement" value="oui" required />
-            <span>J'ai lu et j'accepte les <a href="conditions-generales.html" target="_blank" rel="noopener">conditions générales d'inscription</a>. En particulier les frais d'annulation : CHF 290 (20 %) du 9 au 29 mars 2027 ; CHF 1450 (100 %) dès le 29 mars ou en cas de non-participation. Le remplacement du participant par une autre personne reste possible sans frais jusqu'à la veille.</span>
+            <span>J'ai lu et j'accepte les <a href="conditions-generales.html" target="_blank" rel="noopener">conditions générales d'inscription</a>. En particulier les frais d'annulation : 20 % du prix de la formule choisie du 9 au 29 mars 2027 ; 100 % dès le 29 mars ou en cas de non-participation. Le remplacement du participant par une autre personne reste possible sans frais jusqu'à la veille.</span>
           </label>
 
           <!-- Consentement marketing distinct de l'inscription : l'inscription
@@ -836,10 +852,10 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
       <div class="enroll eok">
         <span class="bf">Demande enregistrée</span>
         <h3>Merci, c'est noté&nbsp;!</h3>
-        <p>Votre demande d'inscription à la formation IA générative des 8, 9 et 10 avril 2027 est bien arrivée.</p>
+        <p>Votre demande d'inscription à la formation IA (<span data-f="dates">8, 9 et 10 avril 2027</span>) est bien arrivée.</p>
         <ul class="next">
           <li><b>1</b><span>Vous recevez dans quelques minutes un e-mail de confirmation avec les informations de paiement.</span></li>
-          <li><b>2</b><span>Votre place est définitivement réservée à réception du règlement de CHF 1450.–.</span></li>
+          <li><b>2</b><span>Votre place est définitivement réservée à réception du règlement de <span data-f="montant">CHF 1450.–</span>.</span></li>
           <li><b>3</b><span>Vous recevrez les informations pratiques (horaires, accès au Campus StrateJ) une dizaine de jours avant la formation.</span></li>
         </ul>
         <p style="margin-top:1.6rem;font-size:.9rem;">Rien reçu d'ici une heure ? Pensez à regarder dans les indésirables, puis écrivez-nous à <a href="mailto:eve@agence-curcuma.ch" style="color:var(--yellow);">eve@agence-curcuma.ch</a>.</p>
@@ -854,7 +870,7 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
       <div class="enroll eok">
         <span class="bf">Liste d'attente</span>
         <h3>Les 20 places sont prises</h3>
-        <p>Les 20 places sont actuellement attribuées. Votre demande a été enregistrée en liste d'attente pour la session des 8, 9 et 10 avril 2027.</p>
+        <p>Les 20 places sont actuellement attribuées. Votre demande a été enregistrée en liste d'attente pour la formation IA (<span data-f="dates">8, 9 et 10 avril 2027</span>).</p>
         <ul class="next">
           <li><b>1</b><span>Vous recevez un e-mail récapitulatif dans quelques minutes.</span></li>
           <li><b>2</b><span>Si une place se libère, nous vous contactons dans l'ordre d'arrivée avec les informations de paiement.</span></li>
@@ -1073,7 +1089,12 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
   function setupEnroll(f){
     var zone=$('#enroll-zone');if(!zone||!f)return;
     var form=$('#enroll-form'),msg=$('#fmsg');
-    function showTpl(id){var tpl=$(id);if(tpl){zone.innerHTML='';zone.appendChild(tpl.content.cloneNode(true));
+    function showTpl(id){var tpl=$(id);if(tpl){
+      /* Formule choisie : ses dates et son montant remplacent ceux du message. */
+      var ch=form?$('input[name="formule"]:checked',form):null;
+      zone.innerHTML='';zone.appendChild(tpl.content.cloneNode(true));
+      if(ch){[].forEach.call(zone.querySelectorAll('[data-f]'),function(el){
+        var v=ch.getAttribute('data-'+el.getAttribute('data-f'));if(v)el.textContent=v;});}
       zone.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});}}
     /* Bascule manuelle « full:true » dans le bloc FORMATIONS : ferme le
        formulaire même si le backend est encore joignable. */
@@ -1150,6 +1171,7 @@ html:not(.no-js) .fpanel:not(.is-open){display:none;}
         newsletter:(($('#newsletter',form)||{}).checked)?'oui':'non',
         consentement:(cgv&&cgv.checked)?'oui':'non',
         session:(($('input[name="session"]',form)||{}).value||''),
+        formule:(($('input[name="formule"]:checked',form)||{}).value||'COMPLET'),
         site_web:''                          /* honeypot, toujours vide ici */
       };
 

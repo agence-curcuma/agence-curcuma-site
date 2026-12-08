@@ -56,6 +56,20 @@ var CONFIG = {
   /* Refuser une 2e inscription avec la même adresse e-mail sur la session. */
   BLOQUER_DOUBLONS: true,
 
+  /* --- Formules (choix dans le formulaire) ----------------------------- */
+  /* Une inscription porte sur une formule. Les places se comptent PAR JOUR :
+     20 personnes max. chaque jour. Une ligne sans formule (anciennes
+     sessions) est traitée comme la formation complète. */
+  FORMULE_DEFAUT : 'COMPLET',
+  FORMULES : {
+    COMPLET       : { libelle: 'Formation complète (3 jours)',
+                      dates: '8, 9 et 10 avril 2027', montant: 'CHF 1450.–', jours: [1, 2, 3] },
+    IA_GENERATIVE : { libelle: 'IA générative (2 jours)',
+                      dates: '8 et 9 avril 2027',     montant: 'CHF 965.–',  jours: [1, 2] },
+    AGENTIQUE     : { libelle: 'IA agentique et automatisation (1 jour)',
+                      dates: '10 avril 2027',         montant: 'CHF 485.–',  jours: [3] }
+  },
+
   /* --- Liste de diffusion (prochaine édition) --------------------------- */
   /* Fichier Google Sheets « Liste de diffusion — Formation IA (printemps 2027) »
      où s'ajoutent les personnes qui demandent à être tenues au courant. */
@@ -93,14 +107,15 @@ var COL = {
   NOTES            : 14,
   ACTION           : 15,
   SESSION          : 16,
-  HISTORIQUE       : 17
+  HISTORIQUE       : 17,
+  FORMULE          : 18
 };
 
 var HEADERS = [
   "Date d'inscription", 'Prénom', 'Nom', 'E-mail', 'Entreprise / activité',
   'Attentes', 'Newsletter', 'Consentement', 'Statut', 'Paiement reçu',
   'Date de paiement confirmé', 'Confirmation envoyée', "Date d'envoi de la confirmation",
-  'Notes administratives', 'Action éventuelle', 'Session', 'Historique'
+  'Notes administratives', 'Action éventuelle', 'Session', 'Historique', 'Formule'
 ];
 
 var LAST_COL = HEADERS.length;
@@ -138,7 +153,8 @@ function doPost(e) {
       attentes     : nettoyer_(data.attentes, 2000),
       newsletter   : estCoche_(data.newsletter) ? 'oui' : 'non',
       consentement : estCoche_(data.consentement) ? 'oui' : 'non',
-      session      : nettoyer_(data.session, 60) || CONFIG.SESSION_ID
+      session      : nettoyer_(data.session, 60) || CONFIG.SESSION_ID,
+      formule      : codeFormule_(data.formule)
     };
 
     if (!inscr.prenom || !inscr.nom) {
@@ -166,7 +182,7 @@ function doPost(e) {
       }
 
       var actives = compterPlacesActives_(sh, inscr.session);
-      var statut  = (actives < CONFIG.PLACES_MAX) ? ST.RESERVEE : ST.ATTENTE;
+      var statut  = formuleDisponible_(sh, inscr.session, inscr.formule) ? ST.RESERVEE : ST.ATTENTE;
 
       var ligne = ecrireInscription_(sh, inscr, statut);
       resultat  = { statut: statut, ligne: ligne, actives: actives };
@@ -180,16 +196,13 @@ function doPost(e) {
       envoyerEmailPaiement_(inscr);
       notifierAdmin_('Nouvelle inscription — place réservée',
         resumeAdmin_(inscr, ST.RESERVEE, resultat.actives + 1, resultat.ligne));
-      return json_({
-        status: 'INSCRIT',
-        places_restantes: Math.max(0, CONFIG.PLACES_MAX - (resultat.actives + 1))
-      });
+      return json_({ status: 'INSCRIT', formule: inscr.formule });
     }
 
     envoyerEmailListeAttente_(inscr);
     notifierAdmin_("Nouvelle demande — liste d'attente",
       resumeAdmin_(inscr, ST.ATTENTE, resultat.actives, resultat.ligne));
-    return json_({ status: 'LISTE_ATTENTE', places_restantes: 0 });
+    return json_({ status: 'LISTE_ATTENTE', formule: inscr.formule });
 
   } catch (err) {
     try {
@@ -257,14 +270,16 @@ function ajouterListeDiffusion_(data) {
 function doGet(e) {
   try {
     var session = (e && e.parameter && e.parameter.session) ? e.parameter.session : CONFIG.SESSION_ID;
-    var actives = compterPlacesActives_(getSheet_(), session);
+    var sh = getSheet_();
+    var parJour = placesParJour_(sh, session);
+    var dispo = {};
+    Object.keys(CONFIG.FORMULES).forEach(function (k) { dispo[k] = formuleDisponible_(sh, session, k); });
     return json_({
-      status          : 'OK',
-      session         : session,
-      places_max      : CONFIG.PLACES_MAX,
-      places_actives  : actives,
-      places_restantes: Math.max(0, CONFIG.PLACES_MAX - actives),
-      complet         : actives >= CONFIG.PLACES_MAX
+      status        : 'OK',
+      session       : session,
+      places_max    : CONFIG.PLACES_MAX,
+      places_par_jour: parJour,
+      formules_disponibles: dispo
     });
   } catch (err) {
     return json_({ status: 'ERREUR', message: String(err) });
@@ -304,6 +319,9 @@ function getSheet_() {
     sh = ss.insertSheet(CONFIG.SHEET_NAME);
     initialiserFeuille();
   }
+  /* Colonne « Formule » ajoutée en avril 2027 : on pose l'en-tête si absent. */
+  var h = sh.getRange(1, COL.FORMULE);
+  if (!String(h.getValue() || '').trim()) h.setValue(HEADERS[COL.FORMULE - 1]);
   return sh;
 }
 
@@ -314,7 +332,61 @@ function getSheet_() {
  * naturellement du comptage, et une ligne ANNULEE / PAIEMENT_NON_RECU /
  * LISTE_ATTENTE ne consomme pas de place.
  */
+/* --- Formules et places par jour ------------------------------------------ */
+
+/** Code de formule valide (sinon la formule par défaut). */
+function codeFormule_(v) {
+  var c = String(v || '').trim().toUpperCase();
+  return CONFIG.FORMULES[c] ? c : CONFIG.FORMULE_DEFAUT;
+}
+
+/** Objet formule (libellé, dates, montant, jours). */
+function formule_(code) {
+  return CONFIG.FORMULES[codeFormule_(code)];
+}
+
+/** Places actives par jour de formation : { 1: n, 2: n, 3: n }. */
+function placesParJour_(sh, session) {
+  var res = { 1: 0, 2: 0, 3: 0 };
+  var dernier = sh.getLastRow();
+  if (dernier < 2) return res;
+  var n     = dernier - 1;
+  var stats = sh.getRange(2, COL.STATUT,  n, 1).getValues();
+  var sess  = sh.getRange(2, COL.SESSION, n, 1).getValues();
+  var form  = sh.getRange(2, COL.FORMULE, n, 1).getValues();
+  var cible = session || CONFIG.SESSION_ID;
+  for (var i = 0; i < n; i++) {
+    var st = String(stats[i][0] || '').trim().toUpperCase();
+    var sn = String(sess[i][0] || '').trim();
+    if (sn && sn !== cible) continue;
+    if (STATUTS_ACTIFS.indexOf(st) === -1) continue;
+    formule_(form[i][0]).jours.forEach(function (j) { res[j]++; });
+  }
+  return res;
+}
+
+/** Vrai s'il reste une place CHAQUE jour couvert par la formule. */
+function formuleDisponible_(sh, session, code) {
+  var parJour = placesParJour_(sh, session);
+  return formule_(code).jours.every(function (j) { return parJour[j] < CONFIG.PLACES_MAX; });
+}
+
+/** Texte « Jour 1 : 12 / 20 … » pour les notifications et le menu. */
+function textePlacesParJour_(sh, session) {
+  var p = placesParJour_(sh, session);
+  return 'Jeudi 8 avril (jour 1) : ' + p[1] + ' / ' + CONFIG.PLACES_MAX + '\n' +
+         'Vendredi 9 avril (jour 2) : ' + p[2] + ' / ' + CONFIG.PLACES_MAX + '\n' +
+         'Samedi 10 avril (jour 3) : ' + p[3] + ' / ' + CONFIG.PLACES_MAX;
+}
+
+/** Occupation du jour le plus rempli (compatibilité avec l'ancien comptage). */
 function compterPlacesActives_(sh, session) {
+  var p = placesParJour_(sh, session);
+  return Math.max(p[1], p[2], p[3]);
+}
+
+/** Ancien comptage par ligne, conservé pour référence. */
+function compterLignesActives_(sh, session) {
   var dernier = sh.getLastRow();
   if (dernier < 2) return 0;
 
@@ -374,7 +446,8 @@ function ecrireInscription_(sh, inscr, statut) {
     '',                   // Notes administratives
     '',                   // Action éventuelle
     inscr.session,
-    horodate_(maintenant) + ' — création : ' + statut
+    horodate_(maintenant) + ' — création : ' + statut,
+    inscr.formule
   ];
   sh.appendRow(ligne);
 
@@ -401,7 +474,8 @@ function lireLigne_(sh, r) {
     statut       : String(v[COL.STATUT - 1] || '').trim().toUpperCase(),
     paiementRecu : v[COL.PAIEMENT_RECU - 1] === true,
     confirmEnv   : v[COL.CONFIRM_ENVOYEE - 1] === true,
-    session      : String(v[COL.SESSION - 1] || '') || CONFIG.SESSION_ID
+    session      : String(v[COL.SESSION - 1] || '') || CONFIG.SESSION_ID,
+    formule      : codeFormule_(v[COL.FORMULE - 1])
   };
 }
 
@@ -420,14 +494,15 @@ function tracer_(sh, r, texte) {
 
 /** E-mail envoyé à qui obtient une place : contient les infos de paiement. */
 function envoyerEmailPaiement_(inscr) {
+  var f = formule_(inscr.formule);
   var reference = CONFIG.REFERENCE_BASE + ' / ' + inscr.prenom + ' ' + inscr.nom;
 
   var corps =
     'Bonjour ' + inscr.prenom + ',\n\n' +
-    'Nous avons bien reçu ton inscription à la session « IA générative — 3 jours », ' +
-    'qui aura lieu les ' + CONFIG.DATES + ' à ' + CONFIG.LIEU + '.\n\n' +
+    'Nous avons bien reçu ton inscription à la formation IA, formule « ' + f.libelle + ' », ' +
+    (f.jours.length > 1 ? 'les ' : 'le ') + f.dates + ' à ' + CONFIG.LIEU + '.\n\n' +
     'Pour confirmer définitivement ta place, merci d\'effectuer le paiement suivant :\n\n' +
-    'Montant : ' + CONFIG.MONTANT + '\n' +
+    'Montant : ' + f.montant + '\n' +
     'Bénéficiaire : ' + CONFIG.BENEFICIAIRE + '\n' +
     'IBAN : ' + CONFIG.IBAN + '\n' +
     (CONFIG.BANQUE ? 'Banque : ' + CONFIG.BANQUE + '\n' : '') +
@@ -446,16 +521,17 @@ function envoyerEmailPaiement_(inscr) {
   }
 
   envoyer_(inscr.email,
-    'Inscription reçue — ' + CONFIG.EVENEMENT + ' — informations de paiement',
+    'Inscription reçue — Formation IA (' + f.libelle + ') — informations de paiement',
     corps, pj);
 }
 
 /** E-mail envoyé à qui arrive en liste d'attente : aucune info de paiement. */
 function envoyerEmailListeAttente_(inscr) {
+  var f = formule_(inscr.formule);
   var corps =
     'Bonjour ' + inscr.prenom + ',\n\n' +
-    'Merci pour ton intérêt pour la session « IA générative — 3 jours » ' +
-    'des ' + CONFIG.DATES + ' à ' + CONFIG.LIEU + '.\n\n' +
+    'Merci pour ton intérêt pour la formation IA, formule « ' + f.libelle + ' », ' +
+    (f.jours.length > 1 ? 'les ' : 'le ') + f.dates + ' à ' + CONFIG.LIEU + '.\n\n' +
     'Les ' + CONFIG.PLACES_MAX + ' places sont actuellement attribuées. ' +
     'Ta demande est enregistrée en liste d\'attente.\n\n' +
     'Si une place se libère, nous te contactons dans l\'ordre d\'arrivée et tu recevras ' +
@@ -464,19 +540,20 @@ function envoyerEmailListeAttente_(inscr) {
     'Agence Curcuma';
 
   envoyer_(inscr.email,
-    'Liste d\'attente — ' + CONFIG.EVENEMENT,
+    'Liste d\'attente — Formation IA (' + f.libelle + ')',
     corps);
 }
 
 /** E-mail de confirmation définitive, après réception du paiement. */
 function envoyerEmailConfirmation_(inscr) {
+  var f = formule_(inscr.formule);
   var corps =
     'Bonjour ' + inscr.prenom + ',\n\n' +
     'Nous confirmons la réception de ton paiement.\n' +
-    'Ton inscription à la session « IA générative — 3 jours » est donc définitivement confirmée.\n\n' +
-    'Dates : ' + CONFIG.DATES + '\n' +
+    'Ton inscription à la formation IA, formule « ' + f.libelle + ' », est donc définitivement confirmée.\n\n' +
+    'Dates : ' + f.dates + '\n' +
     'Lieu : ' + CONFIG.LIEU + '\n' +
-    'Montant réglé : ' + CONFIG.MONTANT + '\n\n' +
+    'Montant réglé : ' + f.montant + '\n\n' +
     'Les repas de midi, les boissons et les cafés sont inclus pendant toute la durée de la formation.\n\n' +
     'Nous te transmettrons les dernières informations pratiques (horaires, accès) avant la formation.\n\n' +
     'Merci de ta confiance, et à bientôt.\n\n' +
@@ -525,11 +602,13 @@ function resumeAdmin_(inscr, statut, actives, ligne) {
     'E-mail     : ' + inscr.email,
     'Entreprise : ' + (inscr.entreprise || '—'),
     'Newsletter : ' + inscr.newsletter,
+    'Formule    : ' + formule_(inscr.formule).libelle + ' / ' + formule_(inscr.formule).montant,
     '',
     'Attentes :',
     (inscr.attentes || '—'),
     '',
-    'Places actives : ' + actives + ' / ' + CONFIG.PLACES_MAX
+    'Places actives par jour :',
+    textePlacesParJour_(getSheet_(), inscr.session)
   ].join('\n');
 }
 
@@ -637,8 +716,7 @@ function actionEtatPlaces() {
   var a  = compterPlacesActives_(sh, CONFIG.SESSION_ID);
   var attente = compterParStatut_(sh, ST.ATTENTE, CONFIG.SESSION_ID);
   alerte_(
-    'Places actives : ' + a + ' / ' + CONFIG.PLACES_MAX + '\n' +
-    'Places disponibles : ' + Math.max(0, CONFIG.PLACES_MAX - a) + '\n' +
+    'Places occupées par jour :\n' + textePlacesParJour_(sh, CONFIG.SESSION_ID) + '\n\n' +
     'En liste d\'attente : ' + attente + '\n\n' +
     'Détail :\n' +
     '· ' + ST.RESERVEE + ' : ' + compterParStatut_(sh, ST.RESERVEE, CONFIG.SESSION_ID) + '\n' +
@@ -731,8 +809,6 @@ function promouvoirSuivant_(sh, session, silencieux) {
 
   try {
     var cible = session || CONFIG.SESSION_ID;
-    if (compterPlacesActives_(sh, cible) >= CONFIG.PLACES_MAX) return null;
-
     var dernier = sh.getLastRow();
     if (dernier < 2) return null;
 
@@ -750,6 +826,7 @@ function promouvoirSuivant_(sh, session, silencieux) {
 
       var r = i + 2;
       var p = lireLigne_(sh, r);
+      if (!formuleDisponible_(sh, cible, p.formule)) continue;   // pas de place les jours voulus
       sh.getRange(r, COL.STATUT).setValue(ST.RESERVEE);
       tracer_(sh, r, 'promu·e depuis la liste d\'attente → ' + ST.RESERVEE);
       SpreadsheetApp.flush();
