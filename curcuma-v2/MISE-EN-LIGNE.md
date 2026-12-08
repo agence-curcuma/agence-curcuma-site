@@ -117,7 +117,7 @@ http://www.agence-curcuma.ch
 
    ```
    Agence Curcuma – Eve Schaller
-   Au Bévan 11b
+   Au Bévan 11a
    2852 Courtételle
    +41 79 582 84 37
    ```

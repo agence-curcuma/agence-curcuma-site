@@ -42,12 +42,12 @@ var CONFIG = {
   FUSEAU : 'Europe/Zurich',
 
   TITRE       : 'Atelier Exploration IA',
-  LIEU_LIGNE1 : 'Au Bévan 11b',
+  LIEU_LIGNE1 : 'Au Bévan 11a',
   LIEU_LIGNE2 : '2852 Courtételle',
   URL_PAGE    : 'https://www.agence-curcuma.ch/atelier-exploration-ia.html',
   /* Accès, repris dans les e-mails */
   ACCES       : 'Places de parc visiteurs sur place, parc à vélos, arrêt de bus à proximité (Courtételle, Courtemelon).',
-  MAPS        : 'https://www.google.com/maps/search/?api=1&query=Au+B%C3%A9van+11b%2C+2852+Court%C3%A9telle',
+  MAPS        : 'https://www.google.com/maps/search/?api=1&query=Au+B%C3%A9van+11a%2C+2852+Court%C3%A9telle',
   RAPPEL_JOURS: 7,   // e-mail de rappel aux personnes confirmées
 
   /* --- Facturation --------------------------------------------------- */
@@ -986,7 +986,7 @@ function emailHtml_(corps) {
   return '<div style="background:#f7f1e3;padding:24px 12px"><div style="max-width:560px;margin:0 auto;background:#ffffff;' +
     'border-radius:20px;padding:28px 26px;font-family:Barlow,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#14213d">' +
     contenu + '</div><p style="max-width:560px;margin:12px auto 0;font-family:Arial,sans-serif;font-size:12px;color:#4a5772;text-align:center">' +
-    'Agence Curcuma · Place de la Gare 12 · 2800 Delémont · agence-curcuma.ch</p></div>';
+    'Agence Curcuma · Au Bévan 11a · 2852 Courtételle · agence-curcuma.ch</p></div>';
 }
 
 function resumeAdmin_(p, s, statut, actives, ligne) {
@@ -1143,7 +1143,7 @@ function facturePdf_(d) {
   /* --- En-tête -------------------------------------------------------- */
   pdf.rect(20 * mm, 277 * mm, 4 * mm, 9 * mm, JAUNE);
   pdf.text('Agence Curcuma', 27 * mm, 279.5 * mm, 'F2', 17, NAVY);
-  pdf.text('Eve Schaller · Place de la Gare 12 · 2800 Delémont', 27 * mm, 273 * mm, 'F1', 8.5, GRIS);
+  pdf.text('Eve Schaller · Au Bévan 11a · 2852 Courtételle', 27 * mm, 273 * mm, 'F1', 8.5, GRIS);
   pdf.text('eve@agence-curcuma.ch · agence-curcuma.ch', 27 * mm, 268.8 * mm, 'F1', 8.5, GRIS);
 
   var y = 252 * mm;
