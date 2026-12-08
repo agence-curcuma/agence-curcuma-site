@@ -21,9 +21,9 @@ var CONFIG = {
   PLACES_MAX      : 20,               // limite de places actives
 
   /* --- Événement -------------------------------------------------------- */
-  SESSION_ID      : 'IA-GENERATIVE-2026-10',
+  SESSION_ID      : 'IA-GENERATIVE-2027-04',
   EVENEMENT       : 'Session — IA générative (3 jours)',
-  DATES           : '21, 22 et 23 octobre 2026',
+  DATES           : '8, 9 et 10 avril 2027',
   LIEU            : 'Delémont',
 
   /* --- Paiement --------------------------------------------------------- */
@@ -32,8 +32,8 @@ var CONFIG = {
   IBAN            : 'CH04 0840 1000 0785 4260 0',
   BANQUE          : 'Banque Migros',
   /* La référence est complétée avec le nom de la personne à l'envoi :
-     ex. « FORMATION-IA-2026 / Camille Rossier » */
-  REFERENCE_BASE  : 'FORMATION-IA-2026',
+     ex. « FORMATION-IA-2027 / Camille Rossier » */
+  REFERENCE_BASE  : 'FORMATION-IA-2027',
   DELAI_PAIEMENT  : '10 jours',
 
   /* Facultatif — ID d'un fichier Google Drive (PDF de la QR-facture) joint à
