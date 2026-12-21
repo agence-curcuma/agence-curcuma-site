@@ -43,7 +43,7 @@
 .intro strong{color:#fff}
 @media (max-width:760px){.hero__photo{margin-top:-30px}.intro{margin-top:-160px;padding-top:200px}}
 /* Ruban */
-.ruban{position:relative;z-index:2;height:max(150px,16.67vw);margin-top:-2px;background:linear-gradient(var(--navy) 0 50%,transparent 50% 100%)}
+.ruban{position:relative;z-index:2;height:clamp(150px,16.67vw,240px);margin-top:-2px;background:linear-gradient(var(--navy) 0 50%,transparent 50% 100%)}
 .ruban svg{position:absolute;inset:0;width:100%;height:100%}
 /* Situations */
 .situations{position:relative;z-index:1;margin-top:-40px;background:var(--lavande);padding:clamp(80px,9vw,120px) 0 clamp(64px,8vw,96px)}
@@ -260,9 +260,9 @@
 </section>
 
 <div class="ruban" aria-hidden="true">
-<svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice">
-<path id="ruban" d="M-60,180 C200,20 420,40 600,130 S960,240 1120,110 S1360,30 1500,90" fill="none" stroke="#f2ff49" stroke-width="58" stroke-linecap="round"/>
-<text font-family="Archivo, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#14213d" dy="8"><textPath href="#ruban" startOffset="0%"><animate id="ruban-anim" attributeName="startOffset" from="0%" to="-50%" dur="40s" repeatCount="indefinite"/>MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦</textPath></text>
+<svg viewBox="0 0 2880 240" preserveAspectRatio="xMidYMid slice">
+<path id="ruban" d="M-60,180 C200,20 420,40 600,130 S960,240 1120,110 S1360,30 1600,90 S1960,240 2160,130 S2520,20 2700,110 S2900,190 2960,170" fill="none" stroke="#f2ff49" stroke-width="58" stroke-linecap="round"/>
+<text font-family="Archivo, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#14213d" dy="8"><textPath href="#ruban" startOffset="0%"><animate id="ruban-anim" attributeName="startOffset" from="0%" to="-50%" dur="80s" repeatCount="indefinite"/>MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ </textPath></text>
 </svg>
 </div>
 <p class="skip">Moins de suppositions. Plus de curiosité. Des idées qui changent la donne.</p>
