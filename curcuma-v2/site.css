@@ -162,3 +162,9 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
   .menu.ouvert>a:not(.btn){padding:14px 0;border-bottom:1px solid rgba(20,33,61,.2)}
   .entete .menu.ouvert .menu__formations{display:block;margin-top:20px;font-size:17px;letter-spacing:.05em}
 }
+
+/* Bande de lien entre les deux formations (bas de page) */
+.bande-lien{display:block;background:var(--navy);color:var(--jaune);text-decoration:none;padding:clamp(22px,3vw,32px) var(--pad);font-family:var(--titre);font-size:clamp(22px,2.6vw,34px);line-height:1.15;text-align:center;border-bottom:1.5px solid var(--ligne-navy)}
+.bande-lien:hover{color:var(--jaune)}
+.bande-lien .ar{display:inline-block;width:.9em;height:.9em;margin-left:.35em;vertical-align:-.1em;transition:transform .25s ease}
+.bande-lien:hover .ar{transform:translateX(6px)}
