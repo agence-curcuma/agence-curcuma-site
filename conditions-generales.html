@@ -35,12 +35,13 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header class="entete">
-<div class="entete__logo"><span></span><a href="index.html" aria-label="Agence Curcuma, accueil"><img src="curcuma-v2/images/logo-curcuma-seul-navy.png" alt="Curcuma" width="459" height="66" /></a><a class="btn btn--navy entete__btn" href="formations.html">Les formations Curcuma</a></div>
-<nav class="menu" aria-label="Menu principal">
+<div class="entete__logo"><span></span><a class="entete__marque" href="index.html" aria-label="Agence Curcuma, accueil"><img src="curcuma-v2/images/logo-curcuma-seul-navy.png" alt="Curcuma" width="459" height="66" /></a><a class="btn btn--navy entete__btn" href="formations.html">Les formations Curcuma</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div>
+<nav class="menu" id="menu" aria-label="Menu principal">
 <a href="index.html"><span class="num">01</span>Accueil</a>
 <a href="formations.html"><span class="num">02</span>Formations</a>
 <a href="mentions-legales.html"><span class="num">03</span>Mentions légales</a>
 <a href="conditions-generales.html"><span class="num">04</span>Conditions générales</a>
+<a class="btn btn--navy menu__formations" href="formations.html">Les formations Curcuma</a>
 </nav>
 </header>
 <main id="contenu">
@@ -161,6 +162,13 @@
   window.addEventListener('scroll',s,{passive:true});s();
   b.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
   [].forEach.call(document.querySelectorAll('.annee'),function(e){e.textContent=new Date().getFullYear();});
+  var bu=document.querySelector('.burger'),me=document.getElementById('menu');
+  if(bu&&me){
+    function ferme(){me.classList.remove('ouvert');bu.setAttribute('aria-expanded','false');bu.setAttribute('aria-label','Ouvrir le menu');}
+    bu.addEventListener('click',function(){var o=me.classList.toggle('ouvert');bu.setAttribute('aria-expanded',String(o));bu.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});
+    me.addEventListener('click',function(e){if(e.target.closest('a'))ferme();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')ferme();});
+  }
 })();
 </script>
 </body>

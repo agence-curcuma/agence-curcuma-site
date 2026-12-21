@@ -32,8 +32,9 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
 .entete{padding:clamp(24px,4vw,44px) var(--pad) 0}
 .entete__logo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-bottom:clamp(20px,3vw,36px)}
 .entete__btn{justify-self:end;font-size:15px;padding:12px 20px}
-@media (max-width:760px){.entete__logo{grid-template-columns:1fr;justify-items:center}.entete__logo>span{display:none}.entete__btn{justify-self:center;font-size:14px;padding:10px 16px}}
+
 .entete__logo img{height:clamp(28px,4vw,40px);width:auto}
+.entete__marque{justify-self:center}
 .menu{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);padding:12px 0;font-family:var(--menu);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .menu a{text-decoration:none;transition:color .25s ease}
 .menu a:hover{color:var(--rose)}
@@ -140,3 +141,24 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
 .btn--bord{border-color:var(--navy)}
 .ar--g{margin-left:0;margin-right:.45em}
 .btn--yellow .ar,.lien .ar{display:inline-block;width:1em;height:1em;margin-left:.45em;vertical-align:-.14em}
+
+/* En-tête mobile : logo à gauche, bouton menu à droite */
+.burger,.entete .menu__formations{display:none}
+@media (max-width:760px){
+  .entete{padding-top:18px}
+  .entete__logo{grid-template-columns:1fr auto;padding-bottom:18px}
+  .entete__logo>span,.entete .entete__btn{display:none}
+  .entete__marque{justify-self:start}
+  .entete__marque img{height:30px}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:0 11px;border:2px solid var(--navy);background:transparent;cursor:pointer}
+  .burger span{display:block;height:2.5px;background:var(--navy);transition:transform .25s ease,opacity .25s ease}
+  .burger[aria-expanded="true"]{background:var(--navy)}
+  .burger[aria-expanded="true"] span{background:var(--jaune)}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .menu{display:none}
+  .menu.ouvert{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 0 20px;font-size:16px}
+  .menu.ouvert>a:not(.btn){padding:14px 0;border-bottom:1px solid rgba(20,33,61,.2)}
+  .entete .menu.ouvert .menu__formations{display:block;margin-top:20px;font-size:17px;letter-spacing:.05em}
+}
