@@ -67,7 +67,7 @@
 @media (max-width:960px){.dates-s>.wrap{grid-template-columns:1fr;gap:40px}}
 .enroll{background:var(--grege);padding:clamp(24px,4vw,40px);box-shadow:10px 10px 0 var(--navy);display:flex;flex-direction:column;gap:22px}
 #jia-form{display:flex;flex-direction:column;gap:22px}
-.dates{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dates{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .dates__lg{padding:0;margin:0 0 10px;font-size:19px;font-weight:700;grid-column:1/-1}
 .dates__lg span{font-weight:400;font-size:16px}
 .dcard{position:relative;display:flex;flex-direction:column;gap:6px;border:2px solid var(--navy);padding:16px;cursor:pointer;transition:background .25s ease,color .25s ease}
@@ -140,9 +140,6 @@
       "provider": { "@type": "Organization", "@id": "https://www.agence-curcuma.ch/#organisation", "name": "Agence Curcuma", "url": "https://www.agence-curcuma.ch/" },
       "offers": { "@type": "Offer", "category": "Paid", "price": "600", "priceCurrency": "CHF", "url": "https://www.agence-curcuma.ch/atelier-exploration-ia.html#dates" },
       "hasCourseInstance": [
-        { "@type": "CourseInstance", "courseMode": "onsite", "courseWorkload": "PT8H", "maximumAttendeeCapacity": 4, "startDate": "2026-12-10T08:30:00+01:00", "endDate": "2026-12-10T17:00:00+01:00",
-          "location": { "@type": "Place", "name": "Agence Curcuma", "address": { "@type": "PostalAddress", "streetAddress": "Au Bévan 11a", "postalCode": "2852", "addressLocality": "Courtételle", "addressRegion": "Jura", "addressCountry": "CH" } },
-          "instructor": { "@type": "Person", "@id": "https://www.agence-curcuma.ch/#eve-schaller", "name": "Eve Schaller" } },
         { "@type": "CourseInstance", "courseMode": "onsite", "courseWorkload": "PT8H", "maximumAttendeeCapacity": 4, "startDate": "2027-01-14T08:30:00+01:00", "endDate": "2027-01-14T17:00:00+01:00",
           "location": { "@type": "Place", "name": "Agence Curcuma", "address": { "@type": "PostalAddress", "streetAddress": "Au Bévan 11a", "postalCode": "2852", "addressLocality": "Courtételle", "addressRegion": "Jura", "addressCountry": "CH" } },
           "instructor": { "@type": "Person", "@id": "https://www.agence-curcuma.ch/#eve-schaller", "name": "Eve Schaller" } },
@@ -260,8 +257,7 @@
           <fieldset class="dates" id="date-list">
             <legend class="dates__lg">1. La date</legend>
             <!-- Pré-rendu : le script ajoute l'état des places. -->
-            <label class="dcard"><input type="radio" name="session" value="JIA-2026-12-10" checked /><span class="dcard__day" aria-hidden="true"><b>10</b><small>déc.</small></span><span class="dcard__t">Jeudi 10 décembre 2026</span><span class="dcard__s"></span></label>
-            <label class="dcard"><input type="radio" name="session" value="JIA-2027-01-14" /><span class="dcard__day" aria-hidden="true"><b>14</b><small>janv.</small></span><span class="dcard__t">Jeudi 14 janvier 2027</span><span class="dcard__s"></span></label>
+                        <label class="dcard"><input type="radio" name="session" value="JIA-2027-01-14" checked /><span class="dcard__day" aria-hidden="true"><b>14</b><small>janv.</small></span><span class="dcard__t">Jeudi 14 janvier 2027</span><span class="dcard__s"></span></label>
             <label class="dcard"><input type="radio" name="session" value="JIA-2027-02-11" /><span class="dcard__day" aria-hidden="true"><b>11</b><small>févr.</small></span><span class="dcard__t">Jeudi 11 février 2027</span><span class="dcard__s"></span></label>
           </fieldset>
 
@@ -432,6 +428,12 @@
   var raccorde=!/COLLER_ICI/.test(GAS_ENDPOINT);
 
   function cartes(){return $$('.dcard',form);}
+  /* Dates passées : retirées automatiquement de la liste */
+  (function(){var auj=new Date();auj.setHours(0,0,0,0);
+    $$('.dcard',form).forEach(function(c){var v=$('input',c).value.replace('JIA-','');var d=new Date(v+'T00:00:00');
+      if(d<auj){c.remove();}});
+    if(!$('input[name="session"]:checked',form)){var p=$('input[name="session"]',form);if(p)p.checked=true;}
+  })();
   function choisie(){var r=$('input[name="session"]:checked',form);return r?r.value:'';}
   function majBouton(){
     if(!btn||btn.disabled)return;
