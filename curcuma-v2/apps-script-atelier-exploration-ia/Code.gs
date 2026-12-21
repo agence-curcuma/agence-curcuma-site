@@ -927,7 +927,7 @@ function emailExpiration_(l) {
     'Vous souhaitez toujours venir ? Réactivez votre inscription en un clic :\n' + lienReactivation_(l) + '\n\n' +
     'S\'il reste une place, elle vous est réservée à nouveau pour ' + CONFIG.RESERVATION_HEURES + ' heures, avec votre facture. ' +
     'Sinon, vous êtes inscrit·e en liste d\'attente.\n\n' +
-    'Vous avez déjà payé ? Répondez simplement à cet e-mail, nous trouvons une solution.\n\n' +
+    'Vous avez déjà payé ? Répondez simplement à cet e-mail, je trouve une solution avec vous.\n\n' +
     'À bientôt,\nEve Schaller\nAgence Curcuma';
   envoyer_(l.email, 'Inscription annulée — ' + CONFIG.TITRE + ' du ' + s.label, corps);
 }

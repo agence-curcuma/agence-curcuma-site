@@ -28,7 +28,7 @@ var CONFIG = {
 
   /* --- Paiement --------------------------------------------------------- */
   MONTANT         : 'CHF 1450.–',
-  BENEFICIAIRE    : 'Agence Curcuma – Eve Schaller',
+  BENEFICIAIRE    : 'Agence Curcuma / Eve Schaller',
   IBAN            : 'CH04 0840 1000 0785 4260 0',
   BANQUE          : 'Banque Migros',
   /* La référence est complétée avec le nom de la personne à l'envoi :
@@ -223,7 +223,7 @@ function doPost(e) {
       notifierAdmin_('⚠️ Erreur du formulaire d\'inscription',
         'Une inscription a échoué.\n\n' + err + '\n\n' + (err && err.stack ? err.stack : ''));
     } catch (e2) {}
-    return json_({ status: 'ERREUR', message: 'Une erreur est survenue. Veuillez réessayer ou nous contacter.' });
+    return json_({ status: 'ERREUR', message: 'Une erreur est survenue. Veuillez réessayer ou m\'écrire à eve@agence-curcuma.ch.' });
   }
 }
 
@@ -527,19 +527,18 @@ function envoyerEmailPaiement_(inscr) {
 
   var corps =
     'Bonjour ' + inscr.prenom + ',\n\n' +
-    'Nous avons bien reçu ton inscription à la formation IA, formule « ' + f.libelle + ' », ' +
+    'J\'ai bien reçu votre inscription à la formation IA, formule « ' + f.libelle + ' », ' +
     (f.jours.length > 1 ? 'les ' : 'le ') + f.dates + ' à ' + CONFIG.LIEU + '.\n\n' +
-    'Pour confirmer définitivement ta place, merci d\'effectuer le paiement suivant :\n\n' +
+    'Pour confirmer définitivement votre place, merci d\'effectuer le paiement suivant :\n\n' +
     'Montant : ' + f.montant + '\n' +
     'Bénéficiaire : ' + CONFIG.BENEFICIAIRE + '\n' +
     'IBAN : ' + CONFIG.IBAN + '\n' +
     (CONFIG.BANQUE ? 'Banque : ' + CONFIG.BANQUE + '\n' : '') +
     'Référence / communication : ' + reference + '\n\n' +
     'Merci d\'effectuer le paiement dans un délai de ' + CONFIG.DELAI_PAIEMENT + '.\n' +
-    'Ta place sera définitivement confirmée après réception du règlement.\n\n' +
+    'Votre place sera définitivement confirmée à réception du règlement.\n\n' +
     'Le prix comprend les repas de midi, les boissons et les cafés pendant toute la durée de la formation.\n\n' +
-    'Avec nos meilleures salutations,\n' +
-    'Agence Curcuma';
+    'À bientôt,\nEve Schaller\nAgence Curcuma';
 
   /* QR-facture jointe si un fichier Drive a été renseigné dans CONFIG. */
   var pj = [];
@@ -549,7 +548,7 @@ function envoyerEmailPaiement_(inscr) {
   }
 
   envoyer_(inscr.email,
-    'Inscription reçue — Formation IA (' + f.libelle + ') — informations de paiement',
+    'Inscription reçue : Formation IA (' + f.libelle + '), informations de paiement',
     corps, pj);
 }
 
@@ -558,17 +557,16 @@ function envoyerEmailListeAttente_(inscr) {
   var f = formule_(inscr.formule);
   var corps =
     'Bonjour ' + inscr.prenom + ',\n\n' +
-    'Merci pour ton intérêt pour la formation IA, formule « ' + f.libelle + ' », ' +
+    'Merci pour votre intérêt pour la formation IA, formule « ' + f.libelle + ' », ' +
     (f.jours.length > 1 ? 'les ' : 'le ') + f.dates + ' à ' + CONFIG.LIEU + '.\n\n' +
     'Les ' + CONFIG.PLACES_MAX + ' places sont actuellement attribuées. ' +
-    'Ta demande est enregistrée en liste d\'attente.\n\n' +
-    'Si une place se libère, nous te contactons dans l\'ordre d\'arrivée et tu recevras ' +
-    'à ce moment-là les informations de paiement. Aucun règlement ne t\'est demandé d\'ici là.\n\n' +
-    'Avec nos meilleures salutations,\n' +
-    'Agence Curcuma';
+    'Votre demande est enregistrée en liste d\'attente.\n\n' +
+    'Si une place se libère, je vous contacte dans l\'ordre d\'arrivée et vous recevrez ' +
+    'à ce moment-là les informations de paiement. Aucun règlement ne vous est demandé d\'ici là.\n\n' +
+    'À bientôt,\nEve Schaller\nAgence Curcuma';
 
   envoyer_(inscr.email,
-    'Liste d\'attente — Formation IA (' + f.libelle + ')',
+    'Liste d\'attente : Formation IA (' + f.libelle + ')',
     corps);
 }
 
@@ -577,19 +575,18 @@ function envoyerEmailConfirmation_(inscr) {
   var f = formule_(inscr.formule);
   var corps =
     'Bonjour ' + inscr.prenom + ',\n\n' +
-    'Nous confirmons la réception de ton paiement.\n' +
-    'Ton inscription à la formation IA, formule « ' + f.libelle + ' », est donc définitivement confirmée.\n\n' +
+    'J\'ai bien reçu votre paiement, merci.\n' +
+    'Votre inscription à la formation IA, formule « ' + f.libelle + ' », est donc définitivement confirmée.\n\n' +
     'Dates : ' + f.dates + '\n' +
     'Lieu : ' + CONFIG.LIEU + '\n' +
     'Montant réglé : ' + f.montant + '\n\n' +
     'Les repas de midi, les boissons et les cafés sont inclus pendant toute la durée de la formation.\n\n' +
-    'Nous te transmettrons les dernières informations pratiques (horaires, accès) avant la formation.\n\n' +
-    'Merci de ta confiance, et à bientôt.\n\n' +
-    'Avec nos meilleures salutations,\n' +
-    'Agence Curcuma';
+    'Je vous transmettrai les dernières informations pratiques (horaires, accès) avant la formation.\n\n' +
+    'Merci de votre confiance.\n\n' +
+    'À bientôt,\nEve Schaller\nAgence Curcuma';
 
   envoyer_(inscr.email,
-    'Confirmation définitive de votre inscription – Session IA générative',
+    'Inscription confirmée : Formation IA (' + f.libelle + ')',
     corps);
 }
 
