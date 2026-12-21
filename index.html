@@ -109,9 +109,9 @@
 .cible .separe{margin-top:16px;font-style:italic}
 .cible .separe span{font-weight:700}
 /* À propos */
-.apropos{background:var(--navy);color:var(--grege);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:stretch}
-.apropos__photo{position:relative;min-height:640px;background:#e5def0}
-.apropos__photo{overflow:hidden}.apropos__photo img{position:absolute;left:50%;bottom:0;width:165%;max-width:none;height:auto;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}
+.apropos{background:var(--navy);color:var(--grege);display:grid;grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);align-items:stretch}
+.apropos__photo{padding:clamp(56px,7vw,104px) 0 clamp(56px,7vw,104px) clamp(24px,5vw,72px)}
+.apropos__photo img{position:sticky;top:130px;display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .apropos__texte{padding:clamp(56px,7vw,104px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:20px;max-width:860px}
 .apropos__role{font-family:var(--titre);font-size:18px;letter-spacing:.1em;text-transform:uppercase}
 .apropos h2{font-size:clamp(72px,9vw,120px);line-height:.88;text-transform:uppercase}
