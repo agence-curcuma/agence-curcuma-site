@@ -91,7 +91,7 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
 .pied{background:var(--navy);color:var(--grege);padding:72px var(--pad) 40px}
 .pied__haut{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;max-width:var(--max);margin:0 auto}
 .pied__haut img{height:44px;width:auto}
-.pied__haut p{font-size:20px;line-height:1.5;margin-top:20px}
+.pied__haut p{font-size:16px;line-height:1.5;margin-top:16px}
 .pied nav{display:flex;gap:12px 28px;flex-wrap:wrap;font-family:var(--menu);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .pied nav a{text-decoration:none;color:var(--grege)}
 .pied nav a:hover{color:var(--rose)}
