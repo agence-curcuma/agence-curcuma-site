@@ -170,3 +170,12 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
 /* En-tête collant : disparaît quand on descend, réapparaît dès qu'on remonte */
 .entete{position:sticky;top:0;z-index:40;background:var(--grege);transition:transform .3s ease}
 .entete.cache{transform:translateY(-100%)}
+
+/* Pied de page mobile : LinkedIn et Contact côte à côte, Formations, puis liens légaux en petit */
+@media (max-width:760px){
+  .pied nav{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;width:100%}
+  .pied nav a.pied__ext{border:1.5px solid var(--grege);padding:14px 10px;text-align:center}
+  .pied nav a.pied__ext:hover{border-color:var(--rose)}
+  .pied nav a.pied__form{grid-column:1/-1;margin-top:6px}
+  .pied nav a.pied__legal{font-size:11px;letter-spacing:.08em;font-weight:500;color:#d9deea}
+}
