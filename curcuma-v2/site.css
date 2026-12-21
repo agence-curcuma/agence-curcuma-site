@@ -182,3 +182,4 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
   .pied nav a.pied__legal{margin-top:36px;font-size:11px;letter-spacing:.08em;font-weight:500;color:#d9deea}
   .pied__bas{margin-top:18px}
 }
+.pied__haut p.pied__qui{font-size:14px;line-height:1.5;margin-top:8px;color:#d9deea;max-width:440px}
