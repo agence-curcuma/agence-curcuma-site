@@ -174,8 +174,11 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
 /* Pied de page mobile : LinkedIn et Contact côte à côte, Formations, puis liens légaux en petit */
 @media (max-width:760px){
   .pied nav{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;width:100%}
-  .pied nav a.pied__ext{border:1.5px solid var(--grege);padding:14px 10px;text-align:center}
-  .pied nav a.pied__ext:hover{border-color:var(--rose)}
-  .pied nav a.pied__form{grid-column:1/-1;margin-top:6px}
-  .pied nav a.pied__legal{font-size:11px;letter-spacing:.08em;font-weight:500;color:#d9deea}
+  .pied nav a.pied__ext{padding:15px 10px;text-align:center;color:var(--navy);transition:transform .2s ease}
+  .pied nav a.pied__ext[href^="https://www.linkedin"]{background:var(--jaune)}
+  .pied nav a.pied__ext[href*="#contact"]{background:var(--lavande)}
+  .pied nav a.pied__ext:hover{color:var(--navy);transform:translateY(-2px)}
+  .pied nav a.pied__form{grid-column:1/-1;margin-top:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+  .pied nav a.pied__legal{margin-top:36px;font-size:11px;letter-spacing:.08em;font-weight:500;color:#d9deea}
+  .pied__bas{margin-top:18px}
 }
