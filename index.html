@@ -3,372 +3,152 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-<!-- ===================== SEO — BALISES PRINCIPALES ======================= -->
-<title>Communication qui coince ? Conseil en stratégie marketing</title>
-<meta name="description" content="En Suisse romande, pour les entreprises qui comptent sur le bouche-à-oreille : ce qui freine votre communication se trouve souvent sous la surface." />
+<title>Conseil en stratégie marketing en Suisse romande | Curcuma</title>
+<meta name="description" content="Agence Curcuma, conseil en stratégie marketing dans le Jura. Comprendre vos clients pour révéler de nouvelles opportunités de croissance en Suisse romande." />
 <link rel="canonical" href="https://www.agence-curcuma.ch/" />
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <meta name="author" content="Eve Schaller" />
 <meta name="theme-color" content="#14213d" />
-
-<!-- Partage social (LinkedIn, WhatsApp, Facebook) -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Agence Curcuma" />
 <meta property="og:locale" content="fr_CH" />
 <meta property="og:url" content="https://www.agence-curcuma.ch/" />
-<meta property="og:title" content="Communication qui coince ? Conseil en stratégie marketing" />
-<meta property="og:description" content="En Suisse romande, pour les entreprises qui comptent sur le bouche-à-oreille : ce qui freine votre communication se trouve souvent sous la surface." />
+<meta property="og:title" content="Conseil en stratégie marketing en Suisse romande | Curcuma" />
+<meta property="og:description" content="Agence Curcuma, conseil en stratégie marketing dans le Jura. Comprendre vos clients pour révéler de nouvelles opportunités de croissance en Suisse romande." />
 <meta property="og:image" content="https://www.agence-curcuma.ch/curcuma-v2/images/og-curcuma.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Agence Curcuma / écouter, connecter, croître" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Communication qui coince ? Conseil en stratégie marketing" />
-<meta name="twitter:description" content="En Suisse romande, pour les entreprises qui comptent sur le bouche-à-oreille : ce qui freine votre communication se trouve souvent sous la surface." />
+<meta name="twitter:title" content="Conseil en stratégie marketing en Suisse romande | Curcuma" />
+<meta name="twitter:description" content="Agence Curcuma, conseil en stratégie marketing dans le Jura. Comprendre vos clients pour révéler de nouvelles opportunités de croissance en Suisse romande." />
 <meta name="twitter:image" content="https://www.agence-curcuma.ch/curcuma-v2/images/og-curcuma.png" />
-
-<!-- Icônes -->
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/curcuma-v2/images/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/curcuma-v2/images/apple-touch-icon.png" />
-
-<!-- Polices : Barlow (charte) + Fraunces (accents italiques expressifs, propres
-     à cette proposition — remplaçables par Barlow italic pour rester strictement
-     sur charte). -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&amp;family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600;0,9..144,600&amp;display=swap" />
-<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&amp;family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600;0,9..144,600&amp;display=swap" rel="stylesheet" />
-
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="curcuma-v2/site.css" />
 <style>
-/* ============================================================================
-   PROPOSITION « VAGUE » — feuille de style (auto-contenue)
-   Inspirations : type expressif (gras + italique serif), phrases en vague,
-   formes arrondies/organiques, aplats jaunes graphiques.
-   RÈGLE DE CONTRASTE STRICTE :
-     • jamais de texte blanc sur jaune  • jamais de texte jaune sur blanc
-     Le jaune sert : (a) de FORME graphique, (b) d'aplat avec texte NAVY dessus,
-     (c) de texte sur fond NAVY. Rien d'autre.
-   ========================================================================== */
-:root{
-  --navy:#14213d; --navy-900:#0e1830; --navy-700:#243a63;
-  --yellow:#f2ff49; --white:#ffffff;
-  --cream:#f7f1e3;            /* papier chaud — chaleur & contraste assumé */
-  --cream-2:#efe7d3;
-  --ink:#14213d; --ink-soft:#4a5772;
-  --cream-on-navy:rgba(247,241,227,.82);
-  --faint-on-navy:rgba(247,241,227,.58);
-  --font:'Barlow',system-ui,sans-serif;
-  --serif:'Fraunces',Georgia,serif;
-  --r:30px; --r-sm:18px;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --wrap:1180px;
+/* Hero */
+.hero{position:relative;padding:48px var(--pad) 0;text-align:center}
+.hero__kicker{font-family:var(--menu);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:clamp(36px,5vw,64px)}
+.hero__geant{font-family:var(--titre);font-size:clamp(76px,15vw,230px);line-height:.85;color:var(--rose);text-transform:uppercase;letter-spacing:-.01em}
+.hero__photo{position:relative;z-index:2;display:block;margin:-70px auto 0;width:min(340px,62vw);height:auto;aspect-ratio:340/440;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:transform .5s ease}
+.hero__photo:hover{transform:rotate(-2deg) scale(1.02)}
+.intro{background:var(--navy);color:var(--grege);margin-top:-280px;padding:330px var(--pad) 96px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
+.intro h1{max-width:980px;font-size:clamp(34px,4.6vw,66px);line-height:1.05;text-transform:uppercase}
+.intro h1 span{display:inline-block;transform:skewX(-10deg);color:var(--lavande)}
+.intro p{max-width:680px;font-size:clamp(17px,1.6vw,20px);line-height:1.55}
+.intro strong{color:#fff}
+@media (max-width:760px){.hero__photo{margin-top:-30px}.intro{margin-top:-160px;padding-top:200px}}
+/* Ruban */
+.ruban{position:relative;z-index:2;height:clamp(140px,17vw,240px);margin-top:-2px;background:linear-gradient(var(--navy) 0 50%,transparent 50% 100%)}
+.ruban svg{position:absolute;inset:0;width:100%;height:100%}
+/* Situations */
+.situations{position:relative;z-index:1;margin-top:-40px;background:var(--lavande);padding:clamp(80px,9vw,120px) 0 clamp(64px,8vw,96px)}
+.situations .wrap{display:flex;flex-direction:column;gap:18px}
+.situations h2{max-width:980px}
+.situations .sous{font-size:clamp(19px,2vw,24px)}
+.situations .aimeriez{margin-top:32px;font-size:clamp(19px,2vw,24px);font-weight:700}
+.liste{margin-top:10px;border-bottom:2px solid var(--navy)}
+.ligne{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:baseline;padding:26px 0;border-top:2px solid var(--navy)}
+.ligne h3{font-size:clamp(24px,2.6vw,34px);line-height:1.05;text-transform:uppercase}
+.ligne p{font-size:18px;line-height:1.55}
+@media (max-width:760px){.ligne{grid-template-columns:1fr;gap:8px;padding:20px 0}}
+/* Offres */
+.offres{display:flex;flex-wrap:wrap;align-items:stretch;border-top:3px solid var(--navy)}
+.offres__photo{position:relative;flex:1 1 420px;min-height:420px;background:#cfcfcf}
+.offres__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.offres__texte{flex:1.3 1 560px;padding:clamp(48px,7vw,88px) var(--pad);display:flex;flex-direction:column;gap:28px}
+.offres__texte .accroche{max-width:560px;font-size:clamp(19px,2vw,22px);line-height:1.45;font-weight:700}
+.offres__texte .intro-o{max-width:560px;font-size:18px}
+.offre-liste{display:flex;flex-direction:column;border-top:3px solid var(--navy)}
+.offre{display:flex;flex-direction:column;gap:12px;padding:28px 0;border-bottom:3px solid var(--navy)}
+.offre__haut{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.offre h3{font-size:clamp(26px,2.8vw,34px);line-height:1.1;text-transform:uppercase}
+.offre h3 .rose{margin-right:12px}
+.offre .tag{white-space:nowrap}
+.offre .promesse{font-size:19px;font-weight:700;line-height:1.4}
+.offre .desc{font-size:17px}
+.offre .signature{font-size:17px;font-style:italic;color:var(--framboise);font-weight:500}
+@media (max-width:760px){.offres__photo{min-height:360px;flex-basis:100%}.offres__texte{flex-basis:100%}}
+/* Approche */
+.approche{padding:clamp(72px,9vw,120px) var(--pad)}
+.approche>.wrap{padding:0;display:flex;flex-direction:column;gap:72px}
+.deux-col{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:start}
+.deux-col .col-texte{display:flex;flex-direction:column;gap:18px;font-size:19px;padding-top:34px}
+.etiquette{font-family:var(--menu);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--navy)}
+.trois>div{padding:32px;border-right:1.5px solid var(--navy);display:flex;flex-direction:column;gap:14px}
+.trois>div:first-child{padding-left:0}
+.trois>div:last-child{padding-right:0;border-right:0}
+.trois .n{font-family:var(--titre);font-size:64px;line-height:1;color:var(--rose)}
+.trois h4{margin:0;font-family:var(--titre);font-weight:400;font-size:30px;text-transform:uppercase}
+.trois p{font-size:19px}
+@media (max-width:900px){
+ .deux-col{grid-template-columns:1fr;gap:24px}.deux-col .col-texte{padding-top:0}
+ .trois{grid-template-columns:1fr}.trois>div{padding:28px 0!important;border-right:0;border-bottom:1.5px solid var(--navy)}
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
-body{font-family:var(--font);color:var(--ink);background:var(--cream);
-  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-img{max-width:100%;display:block;}
-a{color:inherit;text-decoration:none;}
-em,.it{font-family:var(--serif);font-style:italic;font-weight:500;}
-.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem);}
-section{position:relative;}
-.pad{padding-block:clamp(4rem,9vw,8rem);}
-
-/* --- Typographie expressive ---------------------------------------------- */
-.display{font-weight:800;line-height:.98;letter-spacing:-.02em;
-  font-size:clamp(2.9rem,8vw,6.4rem);}
-.display em{font-weight:500;letter-spacing:0;}
-h2{font-weight:800;line-height:1.02;letter-spacing:-.02em;
-  font-size:clamp(2.1rem,5vw,3.8rem);}
-h2 em{font-weight:500;}
-.lead{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.5;max-width:44ch;}
-.kicker{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--serif);font-style:italic;font-weight:500;
-  font-size:clamp(1.02rem,1.35vw,1.18rem);letter-spacing:0;text-transform:none;line-height:1.3;}
-/* Étoile signature Curcuma (à la place du trait) : couleur = couleur du texte */
-.kicker::before{content:"";flex:none;width:.8em;height:.8em;background:currentColor;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat;}
-
-/* Surligneur : trait JAUNE sous un mot — texte garde sa couleur (contraste OK) */
-.hl{background:linear-gradient(var(--yellow),var(--yellow)) left bottom/100% .32em no-repeat;
-  padding:0 .04em;}
-.on-navy .hl{background:none;text-decoration:underline;
-  text-decoration-color:var(--yellow);text-decoration-thickness:.14em;text-underline-offset:.1em;}
-
-/* --- Sections claires / navy --------------------------------------------- */
-.on-cream{background:var(--cream);}
-.on-cream-2{background:var(--cream-2);}
-.on-navy{background:var(--navy);color:var(--cream);}
-.on-navy h2,.on-navy .display{color:var(--white);}
-.on-navy .lead{color:var(--cream-on-navy);}
-.on-navy .kicker{color:var(--yellow);}
-
-/* --- Boutons pilules ------------------------------------------------------ */
-.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;
-  border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;border:2px solid transparent;
-  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease),color .25s var(--ease);}
-/* jaune + texte navy (contraste OK) */
-.btn--yellow{background:var(--yellow);color:var(--navy);}
-.btn--yellow:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 14px 28px -12px rgba(20,33,61,.4);}
-/* navy + texte crème */
-.btn--navy{background:var(--navy);color:var(--cream);}
-.btn--navy:hover{transform:translateY(-2px) rotate(1deg);box-shadow:0 14px 28px -12px rgba(20,33,61,.5);}
-/* contour navy */
-.btn--ghost{background:transparent;color:var(--navy);border-color:var(--navy);}
-.btn--ghost:hover{background:var(--navy);color:var(--cream);}
-.on-navy .btn--ghost{color:var(--cream);border-color:rgba(247,241,227,.5);}
-.on-navy .btn--ghost:hover{background:var(--yellow);color:var(--navy);border-color:var(--yellow);}
-.btn .arw{transition:transform .25s var(--ease);}
-.btn:hover .arw{transform:translateX(4px);}
-
-/* --- Header --------------------------------------------------------------- */
-.hdr{position:fixed;inset:0 0 auto 0;z-index:50;padding-block:1rem;transition:background .4s var(--ease),padding .4s var(--ease);}
-.hdr.scrolled{background:rgba(14,24,48,.94);backdrop-filter:blur(10px);padding-block:.55rem;}
-.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;}
-.brand img{height:clamp(44px,5vw,60px);width:auto;transition:height .4s var(--ease);}
-.hdr.scrolled .brand img{height:46px;}
-.nav{display:flex;align-items:center;gap:1.8rem;}
-.nav a{color:var(--cream);font-weight:600;font-size:.98rem;}
-.nav a:hover{color:var(--yellow);}
-.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;width:44px;height:44px;justify-content:center;z-index:60;}
-.burger span{width:26px;height:2px;background:var(--cream);transition:.3s var(--ease);}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-/* header transparent au-dessus du hero crème : liens navy au repos
-   (on exclut le bouton .btn qui garde son propre style contrasté) */
-.hdr:not(.scrolled) .nav a:not(.btn){color:var(--navy);}
-.hdr:not(.scrolled) .burger span{background:var(--navy);}
-/* Menu ouvert : la croix de fermeture se trouve sur le panneau bleu marine,
-   elle doit donc rester crème, sinon elle est invisible. Ce sélecteur compte
-   4 classes contre 3 à la règle ci-dessus, il l'emporte. Même chose pour
-   l'anneau de focus au clavier, bleu marine par défaut. */
-.hdr.nav-open .burger span,
-.hdr.nav-open:not(.scrolled) .burger span{background:var(--cream);}
-.hdr.nav-open .burger:focus-visible{outline-color:var(--yellow);}
-/* le bouton jaune garde TOUJOURS son texte bleu foncé (priorité sur .nav a) */
-.nav a.btn--yellow{color:var(--navy);}
-
-/* --- Formes décoratives (blobs, vagues, flèches) -------------------------- */
-.blob{position:absolute;border-radius:46% 54% 43% 57%/54% 46% 54% 46%;background:var(--yellow);z-index:0;filter:blur(.2px);}
-.wave-top,.wave-bottom{position:absolute;left:0;width:100%;line-height:0;z-index:1;}
-.wave-top{top:-1px;}
-.wave-bottom{bottom:-1px;}
-.wave-top svg,.wave-bottom svg{width:100%;height:clamp(40px,7vw,90px);display:block;}
-
-/* Phrase en vague (SVG textPath) */
-.curve{display:block;width:100%;max-width:640px;height:auto;overflow:visible;}
-.curve text{font-family:var(--serif);font-style:italic;font-weight:600;
-  font-size:34px;letter-spacing:.02em;}
-.curve--yellow text{fill:var(--yellow);}
-.curve--navy text{fill:var(--navy);}
-
-/* --- HERO ----------------------------------------------------------------- */
-.hero{min-height:100svh;display:flex;align-items:center;padding-top:clamp(7rem,14vh,10rem);
-  padding-bottom:clamp(3rem,6vh,5rem);background:var(--cream);overflow:hidden;}
-.hero .wrap{position:relative;z-index:2;}
-.hero-grid{display:grid;gap:clamp(2rem,5vw,4rem);align-items:center;}
-.hero__symptom{font-size:clamp(1.05rem,1.7vw,1.35rem);color:var(--ink-soft);max-width:34ch;margin-bottom:1.3rem;}
-.hero .display{margin-bottom:1.1rem;}
-/* Hero volontairement plus sobre : on ne « crie » pas typographiquement. */
-.hero .display{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.08;letter-spacing:-.015em;}
-/* 1re ligne en italique serif, plus légère : contraste doux avec la ligne en gras.
-   (réutilisable : hero + slogan de clôture) */
-.hero__l1{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:400;
-  font-size:.7em;letter-spacing:0;color:var(--navy);margin-bottom:.15em;}
-/* Slogan de clôture : même mise en forme que le hero, un cran plus petit. */
-.slogan{font-weight:800;line-height:1.08;letter-spacing:-.015em;text-align:center;
-  font-size:clamp(1.7rem,4vw,3rem);color:var(--navy);}
-.hero__tag{font-family:var(--serif);font-style:italic;font-weight:500;
-  font-size:clamp(1.3rem,2.4vw,1.9rem);color:var(--navy);}
-.hero__tag em{background:linear-gradient(var(--yellow),var(--yellow)) left 88%/100% .3em no-repeat;padding:0 .05em;}
-.hero__cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem;}
-.hero__portrait{position:relative;justify-self:center;}
-.hero__portrait .frame{width:clamp(240px,34vw,380px);aspect-ratio:4/5;overflow:hidden;
-  border-radius:48% 52% 47% 53%/6% 6% 94% 94%;position:relative;z-index:2;
-  box-shadow:0 30px 60px -30px rgba(20,33,61,.5);}
-.hero__portrait .frame img{width:100%;height:100%;object-fit:cover;}
-.hero__portrait .blob{width:120%;height:120%;top:-10%;left:-14%;opacity:1;}
-.hero__badge{position:absolute;z-index:3;right:-10px;bottom:12%;background:var(--navy);color:var(--cream);
-  border-radius:999px;padding:.6rem 1.2rem;font-weight:800;font-size:1rem;transform:rotate(-5deg);
-  line-height:1.1;text-align:center;box-shadow:0 12px 26px -14px rgba(20,33,61,.6);}
-.hero__badge b{display:block;color:var(--white);font-weight:300;font-size:.8rem;letter-spacing:.02em;
-  text-transform:none;margin-top:.15rem;}
-.hero__trust{margin-top:clamp(2rem,5vh,3.5rem);display:flex;flex-wrap:wrap;gap:.6rem 2rem;
-  align-items:center;font-size:.9rem;color:var(--ink-soft);}
-.hero__trust b{color:var(--navy);}
-.hero__trust .dot{width:6px;height:6px;border-radius:50%;background:var(--navy);display:inline-block;}
-
-/* --- Bloc symptôme / problème (navy) ------------------------------------- */
-.reveal{font-weight:800;line-height:1.06;letter-spacing:-.02em;
-  font-size:clamp(1.9rem,4.6vw,3.4rem);max-width:20ch;}
-.two-col{display:grid;gap:clamp(1.5rem,4vw,3rem);}
-.card{background:var(--white);border-radius:var(--r);padding:clamp(1.5rem,3vw,2.2rem);}
-.on-navy .card{background:var(--navy-700);}
-.frictions{display:grid;gap:1rem;margin-top:2rem;}
-.friction{display:flex;gap:.9rem;align-items:flex-start;font-size:1.08rem;color:var(--cream);}
-.friction .mk{flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--navy);
-  font-weight:800;display:grid;place-items:center;font-size:.8rem;margin-top:.15rem;}
-
-/* --- Statement bouche-à-oreille (cream) ---------------------------------- */
-.statement{text-align:center;max-width:24ch;margin:0 auto;font-weight:800;
-  line-height:1.12;letter-spacing:-.015em;font-size:clamp(1.8rem,4.4vw,3.2rem);}
-.statement em{font-weight:500;}
-
-/* Paragraphe « push » — plus léger et lisible que le grand statement gras.
-   Deux phrases parallèles séparées par un retour à la ligne, accents en serif italique. */
-.pushline{text-align:center;max-width:52ch;margin:2.4rem auto 0;font-weight:600;
-  font-size:clamp(1.1rem,2.3vw,1.45rem);line-height:1.45;color:var(--navy);text-wrap:balance;}
-.pushline em{color:var(--navy);}
-.pushline .pl{display:block;}
-.pushline .pl + .pl{margin-top:1.4rem;}
-
-/* --- Méthode : 3 temps ---------------------------------------------------- */
-.method{display:grid;gap:1.3rem;margin-top:2.5rem;}
-.mstep{background:var(--cream);border-radius:var(--r);padding:clamp(1.6rem,3vw,2.3rem);
-  border:2px solid var(--navy);position:relative;transition:transform .3s var(--ease);}
-.mstep:hover{transform:translateY(-6px) rotate(-.6deg);}
-.mstep .n{font-family:var(--serif);font-style:italic;font-weight:600;font-size:2.6rem;color:var(--navy);line-height:1;}
-.mstep .n::after{content:"";display:block;width:2.4rem;height:.3em;background:var(--yellow);margin-top:.4rem;border-radius:2px;}
-.mstep h3{font-size:1.5rem;font-weight:800;margin:.9rem 0 .5rem;}
-.mstep p{color:var(--ink-soft);}
-
-/* Pour qui — cartes audience */
-.audience{display:grid;gap:1.3rem;margin-top:2.5rem;}
-.acard{background:var(--cream);border:2px solid var(--navy);border-radius:var(--r);padding:clamp(1.6rem,3vw,2.3rem);transition:transform .3s var(--ease);}
-.acard:hover{transform:translateY(-5px) rotate(-.5deg);}
-.acard .tag{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:600;color:var(--navy);background:var(--yellow);padding:.2rem .9rem;border-radius:999px;margin-bottom:1rem;font-size:.95rem;}
-.acard h3{font-size:1.4rem;font-weight:800;margin-bottom:.5rem;}
-.acard p{color:var(--ink-soft);}
-
-/* Ce que vous construisez vraiment — bloc pull (navy) */
-.pullblock{background:var(--navy);color:var(--cream);border-radius:var(--r);padding:clamp(2rem,4vw,3.2rem);position:relative;overflow:hidden;}
-.pullblock .big{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.2;color:#fff;margin-bottom:1rem;max-width:24ch;}
-.pullblock .big em{color:var(--yellow);}
-.pullblock p{color:var(--cream-on-navy);max-width:60ch;font-size:1.1rem;}
-
-/* --- Témoignages ---------------------------------------------------------- */
-.tgrid{display:grid;gap:1.3rem;margin-top:1rem;}
-.tcard{background:var(--white);color:var(--ink);border-radius:var(--r);padding:clamp(1.5rem,3vw,2rem);display:flex;flex-direction:column;gap:1rem;
-  transition:transform .3s var(--ease);}
-.tcard:hover{transform:translateY(-5px) rotate(.5deg);}
-.tcard .q{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.05rem;line-height:1.5;color:var(--ink);}
-.tcard .q::first-letter{font-size:1.4em;}
-.tcard .who{margin-top:auto;}
-.tcard .who .nm{display:block;font-weight:800;color:var(--navy);font-size:1.05rem;}
-.tcard .who .rl{display:block;font-size:.85rem;color:var(--ink-soft);}
-
-/* --- Fondatrice ----------------------------------------------------------- */
-.founder{display:grid;gap:clamp(2rem,5vw,4rem);align-items:center;}
-.founder__media{position:relative;justify-self:center;}
-.founder__media .frame{width:clamp(240px,32vw,360px);aspect-ratio:4/5;overflow:hidden;
-  border-radius:52% 48% 40% 60%/60% 55% 45% 40%;position:relative;z-index:2;}
-.founder__media .frame img{width:100%;height:100%;object-fit:cover;}
-.founder__media .blob{width:118%;height:118%;top:-9%;right:-12%;left:auto;
-  border-radius:57% 43% 54% 46%/46% 54% 46% 54%;}
-.founder .q{font-family:var(--serif);font-style:italic;font-weight:500;
-  font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.2;margin-bottom:1.4rem;}
-.founder .sign{margin-top:1.6rem;font-weight:800;}
-.founder .sign span{display:block;font-family:var(--font);font-style:normal;font-weight:600;color:var(--ink-soft);font-size:.9rem;}
-
-/* --- CTA cascade ---------------------------------------------------------- */
-.cascade{display:grid;gap:1rem;margin-top:2.5rem;max-width:760px;margin-inline:auto;}
-.cstep{display:flex;align-items:center;gap:1.2rem;background:var(--navy-700);border-radius:var(--r);
-  padding:clamp(1.2rem,3vw,1.7rem);transition:transform .3s var(--ease);}
-.cstep:hover{transform:translateY(-4px);}
-.cstep .idx{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-  font-weight:800;background:rgba(247,241,227,.12);color:var(--cream);}
-.cstep:last-child .idx{background:var(--yellow);color:var(--navy);}
-.cstep .bd{flex:1;}
-.cstep .bd h3{font-size:1.15rem;font-weight:800;color:var(--white);}
-.cstep .bd p{font-size:.9rem;color:var(--cream-on-navy);}
-.cstep .arw{color:var(--yellow);font-weight:800;}
-
-/* --- Footer --------------------------------------------------------------- */
-.ftr{background:var(--navy-900);color:var(--cream-on-navy);padding-block:clamp(3rem,6vw,5rem) 2rem;}
-.ftr-grid{display:grid;gap:2rem;grid-template-columns:1fr;margin-bottom:2.5rem;}
-@media(min-width:760px){.ftr-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);}}
-.ftr img{height:54px;width:auto;margin-bottom:1rem;}
-.ftr h4{color:var(--white);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9rem;}
-.ftr a{display:block;margin-bottom:.5rem;}
-.ftr a:hover{color:var(--yellow);}
-.ftr-bot{border-top:1px solid var(--navy-700);padding-top:1.4rem;display:flex;flex-wrap:wrap;
-  gap:.4rem 1.4rem;justify-content:space-between;font-size:.85rem;color:var(--faint-on-navy);}
-
-/* --- Animations scroll ---------------------------------------------------- */
-[data-a]{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
-[data-a].vis{opacity:1;transform:none;}
-[data-d="1"]{transition-delay:.08s;}[data-d="2"]{transition-delay:.16s;}
-[data-d="3"]{transition-delay:.24s;}[data-d="4"]{transition-delay:.32s;}
-
-/* Marquee défilant (ruban) */
-.ribbon{background:var(--navy);color:var(--yellow);overflow:hidden;white-space:nowrap;padding-block:.8rem;border-block:2px solid var(--navy);}
-.ribbon__track{display:inline-block;white-space:nowrap;animation:scrollx 48s linear infinite;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.4rem;}
-.ribbon__track span{padding:0 1.4rem;}
-.ribbon__track .star{color:var(--cream);}
-@keyframes scrollx{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-/* --- Responsive ----------------------------------------------------------- */
-@media(min-width:820px){
-  .hero-grid{grid-template-columns:1.15fr .85fr;}
-  .two-col{grid-template-columns:.9fr 1.1fr;}
-  .method{grid-template-columns:repeat(3,1fr);}
-  .audience{grid-template-columns:repeat(2,1fr);}
-  .tgrid{grid-template-columns:repeat(2,1fr);}
-  .founder{grid-template-columns:.9fr 1.1fr;}
-  .founder--rev .founder__media{order:2;}
-}
-@media(max-width:819px){
-  /* ------------------------------------------------------------------------
-     CORRECTIF DU MENU MOBILE — ne pas remettre de « backdrop-filter » ici.
-     Un filtre non nul fait du header le BLOC CONTENEUR de ses descendants en
-     position:fixed. Dès que le défilement ajoutait la classe « scrolled », le
-     menu plein écran se retrouvait donc enfermé dans la hauteur du header :
-     fond bleu réduit à la bande du haut et liens débordant sur la page.
-     Fond opaque au lieu du translucide : plus lisible, et aucun coût GPU.
-     ------------------------------------------------------------------------ */
-  .hdr.scrolled{backdrop-filter:none;background:var(--navy-900);}
-  .hdr.nav-open,.hdr.nav-open.scrolled{background:transparent;}
-  .nav{position:fixed;inset:0;z-index:55;flex-direction:column;justify-content:center;gap:1.6rem;
-    background:var(--navy-900);transform:translateX(100%);transition:transform .4s var(--ease);
-    padding:6rem 2rem 3rem;overflow-y:auto;}
-  .nav.open{transform:translateX(0);}
-  /* Liens toujours crème sur le panneau, quel que soit l'état de défilement. */
-  .nav a{font-size:1.4rem;}
-  /* La règle « .hdr:not(.scrolled) .nav a:not(.btn) » (4 classes) colore les
-     liens en bleu marine tant que la page n'est pas défilée. Sur le panneau
-     bleu marine du menu ils devenaient illisibles. Ce sélecteur en compte 5,
-     il l'emporte donc sans ambiguïté. */
-  .hdr.nav-open .nav a:not(.btn),
-  .hdr.nav-open:not(.scrolled) .nav a:not(.btn){color:var(--cream);}
-  .burger{display:flex;}
-  .brand{position:relative;z-index:56;}   /* logo visible par-dessus le panneau */
-  /* Verrou de défilement : html ET body. L'élément qui défile est html, un
-     overflow:hidden sur body seul ne bloque rien. */
-  html.nav-lock,body.nav-lock{overflow:hidden;}
-  /* Le bouton « remonter en haut » (z-index 70) ne doit pas flotter au-dessus
-     du menu ouvert. */
-  body.nav-lock .totop{opacity:0;visibility:hidden;}
-}
-.totop{position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);z-index:70;width:48px;height:48px;border-radius:999px;border:0;cursor:pointer;background:var(--navy);color:var(--yellow);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s;box-shadow:0 10px 24px -10px rgba(20,33,61,.5);}.totop.show{opacity:1;visibility:visible;transform:none;}.totop:hover{background:var(--yellow);color:var(--navy);}.totop svg{width:22px;height:22px;} :focus-visible{outline:3px solid var(--navy);outline-offset:2px;}
-.on-navy :focus-visible{outline-color:var(--yellow);}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  *{animation-duration:.001ms!important;transition-duration:.001ms!important;}
-  [data-a]{opacity:1!important;transform:none!important;}
-}
+/* Concret */
+.concret{background:var(--lavande);padding:clamp(72px,9vw,112px) var(--pad)}
+.concret>.wrap{padding:0;display:flex;flex-direction:column;gap:56px}
+.axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.axe{background:var(--grege);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;gap:14px;transition:transform .3s ease,background .3s ease}
+.axe:hover{transform:translateY(-8px) rotate(-1deg);background:#fff}
+.axe .lab{font-family:var(--menu);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--framboise);text-transform:uppercase}
+.axe h3{font-size:28px;line-height:1.1;text-transform:uppercase}
+.axe p{font-size:17px;line-height:1.55}
+.concret .final{max-width:1100px;font-family:var(--titre);font-size:clamp(30px,3.8vw,52px);line-height:1.15}
+@media (max-width:1000px){.axes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.axes{grid-template-columns:1fr}}
+/* Cible */
+.cible{background:var(--navy);color:var(--grege);padding:clamp(72px,9vw,120px) var(--pad)}
+.cible .wrap{padding:0}
+.cible .etiquette{color:var(--lavande)}
+.cible .separe{margin-top:16px;padding-top:24px;border-top:1px solid rgba(243,240,234,.3)}
+.cible .separe span{color:var(--jaune);font-weight:700}
+/* À propos */
+.apropos{background:var(--navy);color:var(--grege);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+.apropos__photo{position:relative;min-height:640px}
+.apropos__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.apropos__texte{padding:clamp(56px,7vw,104px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:20px;max-width:720px}
+.apropos__role{font-family:var(--titre);font-size:18px;letter-spacing:.1em;text-transform:uppercase}
+.apropos h2{font-size:clamp(72px,9vw,120px);line-height:.88;text-transform:uppercase}
+.apropos .devise{font-family:var(--titre);font-size:clamp(22px,2.4vw,28px);text-transform:uppercase;line-height:1.15}
+.apropos p{font-size:18px}
+@media (max-width:860px){.apropos{grid-template-columns:1fr}.apropos__photo{min-height:auto;aspect-ratio:1/1}}
+/* Témoignages */
+.temoignages{padding:clamp(72px,9vw,112px) var(--pad) clamp(80px,9vw,120px)}
+.temoignages .grille{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;max-width:var(--max);margin:0 auto;align-items:stretch}
+.tem-gauche{display:flex;flex-direction:column;justify-content:space-between;gap:40px;border-top:3px solid var(--navy);padding-top:24px}
+.tem-gauche h2{font-size:clamp(56px,6.4vw,80px);line-height:.92;text-transform:uppercase}
+.compteur{font-family:var(--titre);font-size:40px;line-height:1}
+.compteur .rose{margin-right:6px}.compteur small{font-size:22px}
+.fleches{display:flex;gap:12px;margin-top:20px}
+.fleches button{width:60px;height:60px;border-radius:50%;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s ease}
+.fleches button:hover{transform:scale(1.08)}
+.fleches button.plein{background:var(--navy);color:var(--jaune)}
+.tem-carte{position:relative;background:var(--lavande);border-radius:32px;padding:clamp(36px,5vw,64px) clamp(28px,5vw,64px) 48px;min-height:520px;display:flex;flex-direction:column;gap:32px}
+.guillemet{font-family:var(--titre);font-size:160px;line-height:.6;color:var(--rose);height:70px}
+.tem-carte figure{margin:0;display:flex;flex-direction:column;gap:32px;flex-grow:1;animation:entre .5s ease}
+@keyframes entre{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tem-carte blockquote{margin:0;font-size:clamp(20px,2.3vw,30px);line-height:1.45;font-weight:500;flex-grow:1}
+.tem-carte blockquote.long{font-size:clamp(18px,1.9vw,24px)}
+.tem-carte figcaption{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--navy);padding-top:20px}
+.tem-carte figcaption .nom{font-family:var(--titre);font-size:26px;text-transform:uppercase}
+.tem-carte figcaption .role{font-family:var(--menu);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.points{display:flex;gap:10px}
+.points button{width:12px;height:12px;border-radius:99px;border:0;padding:0;background:#fff;cursor:pointer;transition:width .3s ease}
+.points button[aria-current="true"]{width:36px;background:var(--navy)}
+@media (max-width:860px){.temoignages .grille{grid-template-columns:1fr;gap:32px}.tem-carte{min-height:0}}
+/* Contact */
+.contact{position:relative;overflow:hidden;isolation:isolate;padding:clamp(88px,10vw,128px) var(--pad);text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+.contact h2{font-size:clamp(44px,5vw,64px);line-height:1.1}
+.contact .formes{position:absolute;z-index:-1;right:5%;top:50%;transform:translateY(-50%)}
+.contact .btns{justify-content:center}
+@media (max-width:760px){.contact .formes{display:none}}
 </style>
-
-<!-- ============================================================================
-     DONNÉES STRUCTURÉES (JSON-LD)
-     Permet à Google d'afficher l'agence comme une entité locale identifiée
-     (fiche entreprise, panneau de connaissance, résultats « près de chez moi »).
-
-     L'adresse et le téléphone doivent rester identiques à ceux du pied de page
-     ET à ceux de la fiche Google Business Profile. En cas de déménagement ou de
-     changement de numéro, mettre à jour les trois endroits en même temps.
-     ========================================================================== -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -377,19 +157,19 @@ h2 em{font-weight:500;}
       "@type": "ProfessionalService",
       "@id": "https://www.agence-curcuma.ch/#organisation",
       "name": "Agence Curcuma",
-      "legalName": "Agence Curcuma – Eve Schaller",
+      "legalName": "Agence Curcuma / Eve Schaller",
       "alternateName": "Curcuma",
       "url": "https://www.agence-curcuma.ch/",
       "logo": "https://www.agence-curcuma.ch/curcuma-v2/images/logo-curcuma-navy.png",
       "image": "https://www.agence-curcuma.ch/curcuma-v2/images/og-curcuma.png",
-      "description": "Conseil en stratégie marketing basé dans le Jura, pour les entreprises de Suisse romande qui comptent sur le bouche-à-oreille et se sentent freinées sur un marché ou une offre.",
-      "slogan": "Écouter, connecter, croître.",
+      "description": "Conseil en stratégie marketing basé dans le Jura. Comprendre les comportements des clients pour révéler de nouvelles opportunités de croissance, pour les entreprises de Suisse romande.",
+      "slogan": "L'intelligence du terrain. L'audace des idées.",
       "email": "eve@agence-curcuma.ch",
       "telephone": "+41795828437",
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
-                "streetAddress": "MYA Coworking, Au Bévan 11a",
+        "streetAddress": "MYA Coworking, Au Bévan 11a",
         "postalCode": "2852",
         "addressLocality": "Courtételle",
         "addressRegion": "Jura",
@@ -405,10 +185,11 @@ h2 em{font-weight:500;}
       "sameAs": ["https://www.linkedin.com/in/eveschaller/"],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Prestations Agence Curcuma",
+        "name": "Accompagnements Agence Curcuma",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Stratégie de marketing relationnel", "description": "Immersion terrain, cartographie des acteurs et conception d'un dispositif de bouche-à-oreille structuré." } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Activation de réseau et de partenaires locaux", "description": "Construction d'une coalition d'acteurs autour de votre organisation plutôt qu'une campagne publicitaire." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Analyse stratégique", "description": "Investigation terrain de 2 à 3 mois sur les comportements de vos publics, avec des priorités claires et un plan d'action argumenté." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accompagnement hybride", "description": "6 à 12 mois pour faire avancer vos projets marketing tout en développant l'expertise de votre équipe." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accompagnement intégré", "description": "6 à 12 mois au sein de votre équipe, de l'investigation au déploiement d'un projet stratégique." } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Formations pour PME et indépendants", "description": "Formations opérationnelles, dont l'IA générative appliquée au quotidien professionnel." } }
         ]
       }
@@ -417,9 +198,9 @@ h2 em{font-weight:500;}
       "@type": "Person",
       "@id": "https://www.agence-curcuma.ch/#eve-schaller",
       "name": "Eve Schaller",
-      "jobTitle": "Fondatrice, conseillère en stratégie marketing",
-      "description": "Issue des sciences humaines, plus de dix ans en communication, marketing digital, événementiel et gestion de projet. Fondatrice de l'Agence Curcuma.",
-      "image": "https://www.agence-curcuma.ch/curcuma-v2/images/eve-portrait-blazer.jpg",
+      "jobTitle": "Fondatrice et consultante en stratégie marketing",
+      "description": "Parcours en sociologie, psychologie et marketing. Fondatrice de l'Agence Curcuma, basée dans le Jura.",
+      "image": "https://www.agence-curcuma.ch/curcuma-v2/images/eve-portrait-lavande.jpg",
       "email": "eve@agence-curcuma.ch",
       "worksFor": { "@id": "https://www.agence-curcuma.ch/#organisation" },
       "url": "https://www.agence-curcuma.ch/",
@@ -437,7 +218,7 @@ h2 em{font-weight:500;}
       "@type": "WebPage",
       "@id": "https://www.agence-curcuma.ch/#accueil",
       "url": "https://www.agence-curcuma.ch/",
-      "name": "Communication qui coince ? Conseil en stratégie marketing",
+      "name": "Conseil en stratégie marketing en Suisse romande | Curcuma",
       "isPartOf": { "@id": "https://www.agence-curcuma.ch/#site" },
       "about": { "@id": "https://www.agence-curcuma.ch/#organisation" },
       "inLanguage": "fr-CH"
@@ -445,304 +226,274 @@ h2 em{font-weight:500;}
   ]
 }
 </script>
+
 </head>
 <body>
-
-<!-- ============================ HEADER ============================ -->
-<header class="hdr" id="hdr">
-  <div class="wrap hdr-in">
-    <a class="brand" href="index.html" aria-label="Agence Curcuma">
-      <img src="curcuma-v2/images/logo-curcuma-navy.png" alt="Agence Curcuma / agence marketing" id="brand-logo" width="500" height="150" fetchpriority="high" />
-    </a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <nav class="nav" id="nav">
-      <a href="#probleme">Le constat</a>
-      <a href="#methode">La méthode</a>
-      <a href="#temoignages">Témoignages</a>
-      <a href="#fondatrice">Qui je suis</a>
-      <a href="#contact">Parlons-en</a>
-      <a class="btn btn--yellow" href="formations.html">Formations</a>
-    </nav>
-  </div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<header class="entete">
+<div class="entete__logo"><a href="index.html" aria-label="Agence Curcuma, accueil"><img src="curcuma-v2/images/logo-curcuma-seul-navy.png" alt="Curcuma" width="459" height="66" /></a></div>
+<nav class="menu" aria-label="Menu principal">
+<a href="#barre-offres" data-ouvre="barre-offres"><span class="num">01</span>Offres</a>
+<a href="#barre-travail" data-ouvre="barre-travail"><span class="num">02</span>Approche</a>
+<a href="#a-propos"><span class="num">03</span>À propos</a>
+<a href="#temoignages"><span class="num">04</span>Témoignages</a>
+<a href="#contact"><span class="num">05</span>Contact</a>
+</nav>
 </header>
-
-<main>
-<!-- ============================ HERO ============================ -->
+<main id="contenu">
 <section class="hero">
-  <!-- blobs jaunes décoratifs -->
-  <span class="blob" style="width:340px;height:340px;top:-80px;left:-90px;opacity:.9;" aria-hidden="true"></span>
-  <span class="blob" style="width:180px;height:180px;bottom:6%;left:42%;opacity:.5;" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="kicker" data-a style="color:var(--navy);margin-bottom:1rem;">Pour les entreprises qui comptent sur le bouche-à-oreille, mais se sentent freinées sur un marché ou une offre</p>
-        <h1 class="display" data-a data-d="1"><span class="hero__l1">Ce qui bloque se trouve</span><br><span class="hl">sous la surface</span> de votre communication.</h1>
-        <p class="lead" data-a data-d="2" style="color:var(--ink-soft);max-width:46ch;">J'ai développé une approche issue des méthodes d'innovation, appliquée au marketing, pour débloquer ces situations avec des pistes <em>concrètes et réalistes</em>.</p>
-        <div class="hero__cta" data-a data-d="3">
-          <a class="btn btn--yellow" href="https://zcal.co/agence-curcuma" target="_blank" rel="noopener">Planifier un échange <span class="arw" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="#methode">Découvrir la méthode</a>
-        </div>
-      </div>
-      <div class="hero__portrait" data-a data-d="2">
-        <span class="blob" aria-hidden="true"></span>
-        <div class="frame"><img src="curcuma-v2/images/eve-portrait-blazer.jpg" alt="Eve Schaller, fondatrice de l'Agence Curcuma, conseillère en stratégie marketing dans le Jura" width="1024" height="1024" fetchpriority="high" decoding="async" /></div>
-        <span class="hero__badge">Eve Schaller<b>fondatrice</b></span>
-      </div>
-    </div>
-    <div class="hero__trust" data-a data-d="4">
-      <span><b>Ancrée dans le Jura</b>, active en Suisse romande</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span>Ils me font confiance : <b>La Mobilière / Raiffeisen / Énergie du Jura SA</b></span>
-    </div>
-  </div>
+<p class="hero__kicker">Conseil en stratégie marketing / Suisse romande</p>
+<p class="hero__geant" aria-hidden="true">Agence<br>marketing</p>
+<img class="hero__photo" src="curcuma-v2/images/eve-telephone.jpg" alt="Eve Schaller au téléphone" width="733" height="1100" />
 </section>
 
-<!-- ============================ RUBAN ============================ -->
-<div class="ribbon" aria-hidden="true">
-  <!-- Deux moitiés identiques (4 répétitions chacune) : l'animation défile de
-       -50 %, soit exactement une moitié → boucle sans trou, quelle que soit la largeur. -->
-  <div class="ribbon__track">
-    <span>écouter</span><span class="star">✳</span><span>connecter</span><span class="star">✳</span><span>croître</span><span class="star">✳</span><span>écouter</span><span class="star">✳</span><span>connecter</span><span class="star">✳</span><span>croître</span><span class="star">✳</span><span>écouter</span><span class="star">✳</span><span>connecter</span><span class="star">✳</span><span>croître</span><span class="star">✳</span><span>écouter</span><span class="star">✳</span><span>connecter</span><span class="star">✳</span><span>croître</span><span class="star">✳</span><span>écouter</span><span class="star">✳</span><span>connecter</span><span class="star">✳</span><span>croître</span><span class="star">✳</span><span>écouter</span><span class="star">✳</span><span>connecter</span><span class="star">✳</span><span>croître</span><span class="star">✳</span><span>écouter</span><span class="star">✳</span><span>connecter</span><span class="star">✳</span><span>croître</span><span class="star">✳</span><span>écouter</span><span class="star">✳</span><span>connecter</span><span class="star">✳</span><span>croître</span><span class="star">✳</span>
-  </div>
+<section class="intro">
+<h1>Le marketing ne commence <span>pas par la communication.</span></h1>
+<p>Toute entreprise existe parce qu'elle répond à un besoin. Mais ces besoins évoluent, les habitudes changent et de nouvelles possibilités apparaissent.</p>
+<p>Chez Curcuma, je reviens à ces fondations. J'étudie les comportements humains, les motivations et les habitudes de vos publics pour identifier ce que votre entreprise pourrait faire <strong>autrement, mieux ou de complètement nouveau.</strong></p>
+<p><strong>Une approche issue des méthodes d'innovation, appliquée à la stratégie marketing.</strong></p>
+<a class="btn btn--jaune" href="#barre-travail" data-ouvre="barre-travail" style="margin-top:8px">Découvrir l'approche</a>
+</section>
+
+<div class="ruban" aria-hidden="true">
+<svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+<path id="ruban" d="M-60,180 C200,20 420,40 600,130 S960,240 1120,110 S1360,30 1500,90" fill="none" stroke="#f2ff49" stroke-width="58" stroke-linecap="round"/>
+<text font-family="Archivo, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#14213d" dy="8"><textPath href="#ruban" startOffset="0%"><animate id="ruban-anim" attributeName="startOffset" from="0%" to="-50%" dur="40s" repeatCount="indefinite"/>MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦ MOINS DE SUPPOSITIONS ✦ PLUS DE CURIOSITÉ ✦ DES IDÉES QUI CHANGENT LA DONNE ✦</textPath></text>
+</svg>
+</div>
+<p class="skip">Moins de suppositions. Plus de curiosité. Des idées qui changent la donne.</p>
+
+<section class="situations">
+<div class="wrap">
+<h2 class="t-l contour-lavande">Vous avez probablement plus d'opportunités que vous ne le pensez.</h2>
+<p class="sous">Encore faut-il savoir où chercher.</p>
+<p class="aimeriez">Vous aimeriez…</p>
+<div class="liste">
+<div class="ligne"><h3>Conquérir un nouveau marché</h3><p>Des clients qui ne pensent pas encore à vous. Ou pire, qui pensent systématiquement à votre concurrent.</p></div><div class="ligne"><h3>Révéler le potentiel d'une offre</h3><p>Vous êtes convaincu de sa valeur. Manifestement, tout le monde ne partage pas encore votre enthousiasme.</p></div><div class="ligne"><h3>Devenir le choix évident</h3><p>Créer une expérience client dont on parle, renforcer la préférence pour votre entreprise et donner de bonnes raisons de vous recommander.</p></div><div class="ligne"><h3>Inventer votre prochain relais de croissance</h3><p>Vous n'avez pas nécessairement de problème. Vous avez simplement la conviction qu'il est possible de faire encore mieux.</p></div>
+</div>
+</div>
+</section>
+
+<div class="barres">
+<details class="barre" id="barre-offres">
+<summary><span>Les accompagnements</span><span class="fl" aria-hidden="true">→</span></summary>
+<div class="barre__contenu">
+<section class="offres" aria-label="Les accompagnements">
+<div class="offres__photo"><img src="curcuma-v2/images/bottes-cowboy.jpg" alt="Une paire de bottes de cowboy noires brodées" width="900" height="1599" loading="lazy" /></div>
+<div class="offres__texte">
+<h2 class="t-l maj contour-grege">Trois façons de<br><span class="rose">travailler ensemble.</span></h2>
+<p class="accroche">Trois cadres de collaboration. Une méthode commune. Des solutions propres à chaque entreprise.</p>
+<p class="intro-o">Le format de notre collaboration dépend de vos ambitions, de vos ressources internes et de la place que vous souhaitez prendre dans la démarche.</p>
+<div class="offre-liste">
+<article class="offre">
+<div class="offre__haut"><h3><span class="rose">01</span>L'analyse stratégique</h3><span class="tag">2 à 3 mois</span></div>
+<p class="promesse">Identifier les opportunités qui méritent votre investissement.</p>
+<p class="desc">Je mène l'investigation sur le terrain et explore les comportements de vos publics. Vous repartez avec des priorités claires et un plan d'action argumenté.</p>
+<p class="signature">Moins de suppositions. Des décisions mieux éclairées.</p>
+</article><article class="offre">
+<div class="offre__haut"><h3><span class="rose">02</span>L'accompagnement hybride</h3><span class="tag">6 à 12 mois</span></div>
+<p class="promesse">Faire avancer vos projets tout en développant votre expertise interne.</p>
+<p class="desc">Vous avancez sur vos propres enjeux marketing avec ma méthodologie, mes outils et des séances de coaching régulières.</p>
+<p class="signature">Vous ne gagnez pas seulement des réponses. Vous apprenez à les trouver.</p>
+</article><article class="offre">
+<div class="offre__haut"><h3><span class="rose">03</span>L'accompagnement intégré</h3><span class="tag">6 à 12 mois</span></div>
+<p class="promesse">Donner vie à vos ambitions, de l'investigation au déploiement.</p>
+<p class="desc">J'intègre votre équipe le temps d'un projet stratégique. Ensemble, nous explorons les opportunités, concevons des solutions, les expérimentons et les déployons.</p>
+<p class="signature">Un regard extérieur, avec les pieds à l'intérieur.</p>
+</article>
+</div>
+<div><a class="btn btn--navy" href="#contact">Parlons de vos ambitions →</a></div>
+</div>
+</section>
+</div>
+</details>
+
+<details class="barre" id="barre-travail">
+<summary><span>Comment je travaille</span><span class="fl" aria-hidden="true">→</span></summary>
+<div class="barre__contenu">
+<section class="approche" id="approche" aria-label="Comment je travaille">
+<div class="wrap">
+<div class="deux-col">
+<div style="display:flex;flex-direction:column;gap:18px">
+<span class="etiquette">L'approche Curcuma</span>
+<h2 class="t-l">Je préfère <span class="rose">les bonnes questions</span> aux réponses toutes faites.</h2>
+</div>
+<div class="col-texte">
+<p><strong>Avant de refaire votre site, de lancer une campagne ou de sponsoriser un énième événement.</strong></p>
+<p>Quelles opportunités n'avez-vous pas encore explorées ? Quels comportements pourriez-vous faire évoluer ? Avec qui pourriez-vous collaborer ? Que pourriez-vous faire que personne ne fait encore sur votre marché ?</p>
+<p><strong>C'est là que j'interviens.</strong></p>
+<p>Je pars de ce que vos clients vivent vraiment : pourquoi ils vous choisissent, ce qui déclenche leur décision, ce qui pourrait les faire changer d'habitudes.</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p style="font-size:18px;font-weight:700">Les méthodes d'innovation appliquées au marketing</p>
+<h3 class="t-m maj">De l'intuition <span class="rose">à la preuve.</span></h3>
+</div>
+<div class="trois">
+<div><span class="n">01</span><h4>Comprendre</h4><p>Sortir de la salle de réunion. Aller sur le terrain, explorer les besoins, les motivations, les habitudes et les freins de vos publics. Débusquer ce que vos tableaux Excel ne racontent pas.</p></div>
+<div><span class="n">02</span><h4>Inventer</h4><p>Imaginer des réponses que vous n'aviez peut-être pas encore envisagées : une nouvelle offre, une expérience client, une approche commerciale, un partenariat ou une manière différente de communiquer.</p></div>
+<div><span class="n">03</span><h4>Expérimenter</h4><p>Confronter nos idées à la réalité, observer ce qu'elles déclenchent, les ajuster et déployer celles qui démontrent leur potentiel.</p></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</details>
+
+<details class="barre" id="barre-concret">
+<summary><span>Ce que je fais concrètement</span><span class="fl" aria-hidden="true">→</span></summary>
+<div class="barre__contenu">
+<section class="concret" aria-label="Ce que je fais concrètement">
+<div class="wrap">
+<h2 class="t-l contour-lavande" style="max-width:900px">Je creuse, je questionne, j'imagine, je négocie et je pilote.</h2>
+<div class="axes">
+<div class="axe"><span class="lab">Axe</span><h3>Compréhension client</h3><p>Identifier les besoins, les motivations et les comportements.</p></div><div class="axe"><span class="lab">Axe</span><h3>Innovation d'offres et d'expériences</h3><p>Imaginer de nouvelles façons de créer de la valeur.</p></div><div class="axe"><span class="lab">Axe</span><h3>Partenariats stratégiques</h3><p>Connecter les bons acteurs autour d'opportunités communes.</p></div><div class="axe"><span class="lab">Axe</span><h3>Expérimentation et déploiement</h3><p>Transformer les idées en projets qui fonctionnent sur le terrain.</p></div>
+</div>
+<p class="final">Je ne cherche pas seulement à mieux communiquer la valeur de votre entreprise.<br>J'interviens aussi sur sa création.</p>
+</div>
+</section>
+</div>
+</details>
+
+<details class="barre" id="barre-cible">
+<summary><span>À qui s'adresse mon approche</span><span class="fl" aria-hidden="true">→</span></summary>
+<div class="barre__contenu">
+<section class="cible" aria-label="À qui s'adresse mon approche">
+<div class="wrap deux-col">
+<div style="display:flex;flex-direction:column;gap:18px">
+<span class="etiquette">À qui s'adresse Curcuma ?</span>
+<h2 class="t-l">Aux entreprises qui ne comptent pas <span class="rose">se reposer sur leurs acquis.</span></h2>
+</div>
+<div class="col-texte">
+<p>Je travaille avec des dirigeants et des équipes marketing qui aiment comprendre, remettre en question et explorer de nouvelles possibilités.</p>
+<p>J'interviens notamment auprès des banques, assurances et entreprises de services en Suisse romande, pour lesquelles la proximité, la confiance et la compréhension de leur marché constituent de véritables avantages concurrentiels.</p>
+<p>Des personnes qui préfèrent découvrir quelque chose d'inattendu plutôt que d'entendre la confirmation de ce qu'elles savent déjà.</p>
+<p class="separe">Si vous cherchez une stratégie marketing classique et bien rangée, qui mise tout sur les ads et les réseaux sociaux, je ne suis <span>probablement pas la bonne personne.</span></p>
+</div>
+</div>
+</section>
+</div>
+</details>
 </div>
 
-<!-- ======================= PROBLÈME / AGITATION (navy) ======================= -->
-<section class="pad on-navy" id="probleme">
-  <div class="wrap two-col">
-    <div data-a>
-      <p class="kicker">Ce qui vous a amené ici</p>
-      <p class="reveal">Peut-être que vous vous <em>reconnaissez</em> là-dedans :</p>
-    </div>
-    <div data-a data-d="1">
-      <div class="frictions">
-        <div class="friction"><span class="mk" aria-hidden="true">1</span><p>Vous savez à qui vous voulez parler. Mais entre ce que vous imaginez d'eux et ce qu'ils vivent vraiment, il y a un écart que personne n'est allé mesurer.</p></div>
-        <div class="friction"><span class="mk" aria-hidden="true">2</span><p>Vous avez mis de l'argent dans des campagnes. Elles ont été vues. Et après ? Personne ne sait dire ce qu'elles ont changé.</p></div>
-        <div class="friction"><span class="mk" aria-hidden="true">3</span><p>Vous faites ce que vous avez toujours un peu fait. Aujourd'hui vous aimeriez faire mieux et surtout différemment. Mais comment ?</p></div>
-        <div class="friction"><span class="mk" aria-hidden="true">4</span><p>Vos meilleurs clients arrivent par le bouche-à-oreille. C'est votre premier canal, et c'est le seul que vous laissez au hasard.</p></div>
-      </div>
-    </div>
-  </div>
+<section class="apropos" id="a-propos">
+<div class="apropos__photo"><img src="curcuma-v2/images/eve-portrait-lavande.jpg" alt="Portrait d'Eve Schaller" width="1024" height="1024" loading="lazy" /></div>
+<div class="apropos__texte">
+<p class="apropos__role">Fondatrice &amp; consultante en stratégie marketing</p>
+<h2>Eve<br>Schaller</h2>
+<p class="devise">Curieuse de profession. Créative par nature.</p>
+<p>J'ai un faible pour les questions auxquelles personne n'a encore trouvé de réponse, les idées qui sortent un peu du cadre et les collaborations improbables qui finissent par faire beaucoup de sens.</p>
+<p>Mon parcours en sociologie, psychologie et marketing m'a amenée à exercer ce métier sous un angle un peu différent.</p>
+<p>Ce qui m'intéresse ? Comprendre les comportements humains, faire émerger de nouvelles opportunités, connecter les bonnes personnes et transformer une idée en quelque chose qui fonctionne réellement.</p>
+<p>J'aime autant les discussions stratégiques avec les dirigeants que les séances de travail avec leurs équipes ou les négociations sur le terrain.</p>
+<p style="font-style:italic">En revanche, j'ai assez peu d'affinités avec le fameux « On a toujours fait comme ça ».</p>
+<p style="font-weight:700">Basée dans le Jura, j'interviens auprès d'entreprises de toute la Suisse romande.</p>
+<div class="btns" style="margin-top:8px">
+<a class="btn btn--jaune" href="https://www.linkedin.com/in/eveschaller/" rel="noopener">On se connecte sur LinkedIn ? →</a>
+<a class="btn btn--contour-jaune" href="#contact">Contacter Eve</a>
+</div>
+</div>
 </section>
 
-<!-- ======================= REFRAME (cream) ======================= -->
-<section class="pad on-cream-2">
-  <div class="wrap">
-    <!-- Phrase en vague (SVG textPath) — textLength ajuste le texte au tracé
-         pour qu'il ne soit jamais tronqué, quelle que soit la largeur d'écran. -->
-    <svg class="curve curve--navy" viewBox="0 0 720 132" style="margin:0 auto 1.4rem;" aria-hidden="true">
-      <path id="wave1" d="M14,90 Q190,26 372,78 T710,66" fill="none"/>
-      <text><textPath href="#wave1" startOffset="0" textLength="692" lengthAdjust="spacingAndGlyphs">la réponse n'est pas entre vos quatre murs</textPath></text>
-    </svg>
-    <p class="statement" data-a>Vous ne regardez pas au <span class="hl">bon endroit</span>.</p>
-    <p class="lead" data-a data-d="1" style="text-align:center;max-width:60ch;margin:1.6rem auto 0;color:var(--ink-soft);">La plupart des stratégies se décident à l'abri, entre quatre murs. On suppose ce que veulent les gens. On formule pour eux, sans eux. Puis on s'étonne du silence. Ce n'est pas un problème de message, c'est un problème de point de départ : la décision de vous choisir ne se joue presque jamais là où on l'imagine. Elle se joue dans le quotidien de vos clients, de vos membres, et de vos partenaires, dans une conversation à laquelle vous n'êtes pas invité. Mon job, c'est d'y aller.</p>
-    <p class="pushline" data-a data-d="2"><span class="pl">Tant que vous vous contentez de <em>pousser de l'information</em>, vous restez <em>à l'extérieur</em> de leur vie.</span><span class="pl">Tant que votre offre ne change rien à leur quotidien, vous restez <em>remplaçable</em>.</span></p>
-  </div>
+<section class="temoignages" id="temoignages">
+<div class="grille">
+<div class="tem-gauche">
+<h2>Ils ont<br>travaillé<br><span class="rose">avec moi</span></h2>
+<div>
+<p class="compteur"><span class="rose" id="t-num">01</span><small>/ 04</small></p>
+<div class="fleches">
+<button type="button" id="t-prec" aria-label="Témoignage précédent"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" id="t-suiv" class="plein" aria-label="Témoignage suivant"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+</div>
+</div>
+<div class="tem-carte">
+<div class="guillemet" aria-hidden="true">“</div>
+<div id="t-zone" aria-live="polite"></div>
+<div class="points" id="t-points"></div>
+</div>
+</div>
 </section>
 
-<!-- ======================= MÉTHODE (cream) ======================= -->
-<section class="pad on-cream" id="methode">
-  <div class="wrap">
-    <div style="max-width:46rem;" data-a>
-      <p class="kicker" style="color:var(--navy);">Ma solution</p>
-      <h2>C'est pour ça que j'ai créé la <em>méthode curcuma</em>.</h2>
-      <p class="lead" style="margin-top:1rem;color:var(--ink-soft);">Pour bâtir des ponts solides entre votre public et vous. Je crée des initiatives ancrées dans les besoins et la vie réelle de votre écosystème, en tissant une toile entre votre public, vos partenaires et vous, je fais de votre structure la réponse évidente. Vous ne courez plus après votre marché : vous devenez un vrai partenaire de sa vie, et votre public devient votre premier ambassadeur.</p>
-    </div>
-    <div class="method">
-      <article class="mstep" data-a data-d="1"><div class="n">01</div><h3>Écouter</h3><p>Je m'immerge sur le terrain pour comprendre ce que ce public vit et attend vraiment. Terrain, entretiens, observation : je remonte jusqu'au vrai nœud de décision, rarement celui qu'on croyait.</p></article>
-      <article class="mstep" data-a data-d="2"><div class="n">02</div><h3>Connecter</h3><p>Je réunis autour de vous les acteurs qui comptent déjà pour votre public, et je donne à chacun une bonne raison de jouer le jeu. Je crée une coalition, pas une campagne.</p></article>
-      <article class="mstep" data-a data-d="3"><div class="n">03</div><h3>Croître</h3><p>Je conçois les occasions de rencontre qui transforment cette proximité en clients, en recommandations et en réputation positive.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= POUR QUI ? (cream-2) ======================= -->
-<section class="pad on-cream-2" id="pour-qui">
-  <div class="wrap">
-    <div style="max-width:44rem;" data-a>
-      <p class="kicker" style="color:var(--navy);">Pour qui ?</p>
-      <h2>Deux profils, un même <em>enjeu</em>.</h2>
-    </div>
-    <div class="audience">
-      <article class="acard" data-a data-d="1">
-        <span class="tag">Vous dirigez une entreprise de service</span>
-        <h3>Développer un marché</h3>
-        <p>Votre prestation se vend par la confiance avant tout. Vous voulez gagner du terrain sans dépendre du hasard ni de la surenchère publicitaire.</p>
-      </article>
-      <article class="acard" data-a data-d="2">
-        <span class="tag">Vous portez une association ou une fondation</span>
-        <h3>Rassembler autour de ce qui compte</h3>
-        <p>Votre cause mérite mieux qu'un message de plus. Vous voulez atteindre votre public réel et embarquer vos partenaires dans autre chose qu'un logo sur une affiche.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= CE QUE VOUS CONSTRUISEZ (cream) ======================= -->
-<section class="pad on-cream">
-  <div class="wrap">
-    <div class="pullblock" data-a>
-      <span class="blob" style="width:240px;height:240px;top:-70px;right:-40px;opacity:.16;" aria-hidden="true"></span>
-      <p class="kicker" style="color:var(--yellow);position:relative;z-index:2;">Ce que vous construisez vraiment</p>
-      <h2 style="color:#fff;position:relative;z-index:2;margin-bottom:1rem;max-width:22ch;">Pas une opération qui s'éteint avec le <em style="color:var(--yellow);">budget</em>.</h2>
-      <p style="position:relative;z-index:2;color:var(--cream-on-navy);font-size:1.1rem;max-width:60ch;">Des liens, un écosystème, une réputation : des actifs qui continuent de travailler pour vous longtemps après la fin du mandat, parce que votre stratégie sera enfin issue du terrain.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= TÉMOIGNAGES (navy) ======================= -->
-<section class="pad on-navy" id="temoignages">
-  <div class="wave-top" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0,60 C300,10 600,90 900,50 C1050,30 1150,55 1200,45 L1200,0 L0,0 Z" fill="#efe7d3"/></svg></div>
-  <div class="wrap" style="position:relative;z-index:2;">
-    <div style="max-width:40rem;" data-a>
-      <p class="kicker">Ils en parlent mieux que moi</p>
-      <h2 style="color:#fff;">Celles et ceux qui ont <em>travaillé</em> avec moi.</h2>
-    </div>
-    <div class="tgrid">
-      <figure class="tcard" data-a data-d="1">
-        <p class="q">Eve a rapidement compris les enjeux et la finalité de notre projet. Attentive, pragmatique et pro-active, elle a fédéré une équipe pluridisciplinaire. J'ai apprécié la qualité de l'output et son engagement. Merci !</p>
-        <figcaption class="who"><span class="nm">David Wahli</span><span class="rl">Agent général, La Mobilière Moutier – St-Imier</span></figcaption>
-      </figure>
-      <figure class="tcard" data-a data-d="2">
-        <p class="q">J'ai mandaté Eve pour un sondage auprès des 17–25 ans jurassiens. Après une séance de pilotage, je lui ai laissé la communication et le calendrier. Une belle collaboration sur 12 mois. Je recommande vivement.</p>
-        <figcaption class="who"><span class="nm">Olivier Léchenne</span><span class="rl">Agent général, La Mobilière, Agence générale du Jura</span></figcaption>
-      </figure>
-      <figure class="tcard" data-a data-d="3">
-        <p class="q">Eve est une personnalité très créative, qui fait des propositions concrètes et les met en œuvre dans les délais. Je la recommande vivement.</p>
-        <figcaption class="who"><span class="nm">Manon Delisle</span><span class="rl">Responsable projets Relations partenaires, Promotion Santé Suisse</span></figcaption>
-      </figure>
-      <figure class="tcard" data-a data-d="4">
-        <p class="q">Eve nous a proposé un projet entièrement sur mesure et a su s'entourer des bonnes personnes pour mettre en place une collaboration efficace, répondant à l'ensemble de nos besoins. À l'écoute, dynamique et force de proposition, elle a su comprendre nos attentes et coordonner les différentes compétences nécessaires à la réussite du projet. Un grand merci à Eve pour cette belle collaboration !</p>
-        <figcaption class="who"><span class="nm">Céline Jolidon</span><span class="rl">Directrice, OrTra jurassienne santé-social</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= FONDATRICE (cream) ======================= -->
-<section class="pad on-cream" id="fondatrice">
-  <div class="wrap founder founder--rev">
-    <div class="founder__media" data-a>
-      <span class="blob" aria-hidden="true"></span>
-      <div class="frame"><img src="curcuma-v2/images/eve-portrait-serious.jpg" alt="Portrait d'Eve Schaller, fondatrice de l'Agence Curcuma" width="585" height="1024" loading="lazy" decoding="async" /></div>
-    </div>
-    <div data-a data-d="1">
-      <p class="kicker" style="color:var(--navy);">La fondatrice</p>
-      <p class="q">« Ma mission est de créer des <span class="hl">ponts entre les humains</span> et que chacun·e puisse y trouver un intérêt. »</p>
-      <p class="lead" style="color:var(--ink-soft);">Je viens des sciences humaines, et j'ai passé plus de dix ans en communication, marketing digital, événementiel et gestion de projet. J'y ai appris une chose que beaucoup d'organisations refusent de voir : les gens ne viennent pas à vous.</p>
-      <p class="lead" style="color:var(--ink-soft);">L'humain est économe de son énergie, guidé par ses émotions, influencé par sa tribu. Il ne cherche pas votre offre : il réagit à une bonne occasion, un conseil d'un ami, au bon moment.</p>
-      <p class="lead" style="color:var(--ink-soft);">Le jour où j'ai compris que mon métier n'était pas de pousser de l'information mais de déplacer un comportement, tout a changé. C'est ce que j'apporte aujourd'hui aux entreprises et aux associations romandes qui veulent grandir autrement.</p>
-      <p class="sign">Eve Schaller <span>Fondatrice / Agence Curcuma</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= CTA CASCADE (navy) ======================= -->
-<section class="pad on-navy" id="contact">
-  <div class="wrap">
-    <div style="text-align:center;max-width:40rem;margin:0 auto;" data-a>
-      <p class="kicker" style="justify-content:center;">Travaillons ensemble</p>
-      <h2 style="color:#fff;">Un public à rencontrer, un réseau à <em>réveiller</em> ?</h2>
-      <p class="lead" style="margin:1rem auto 0;color:var(--cream-on-navy);">Parlons-en : le premier échange est déjà utile. Choisissez votre niveau d'engagement.</p>
-    </div>
-    <div class="cascade">
-      <a class="cstep" href="https://www.linkedin.com/in/eveschaller/" target="_blank" rel="noopener" data-a data-d="1">
-        <span class="idx" aria-hidden="true">1</span><span class="bd"><h3>Me suivre sur LinkedIn</h3><p>Ma façon de penser le marketing, sans rien vous demander.</p></span><span class="arw" aria-hidden="true">→</span>
-      </a>
-      <a class="cstep" href="mailto:eve@agence-curcuma.ch" data-a data-d="2">
-        <span class="idx" aria-hidden="true">2</span><span class="bd"><h3>Écrire un e-mail</h3><p>eve@agence-curcuma.ch : je réponds moi-même et avec franchise.</p></span><span class="arw" aria-hidden="true">→</span>
-      </a>
-      <a class="cstep" href="https://zcal.co/agence-curcuma" target="_blank" rel="noopener" data-a data-d="3">
-        <span class="idx" aria-hidden="true">3</span><span class="bd"><h3>Réserver un créneau</h3><p>30 minutes en visio, directement dans mon agenda.</p></span><span class="arw" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= SLOGAN DE CLÔTURE (cream) ======================= -->
-<section class="pad on-cream-2" style="padding-block:clamp(3rem,6vw,5rem);">
-  <div class="wrap" style="text-align:center;">
-    <p class="slogan" data-a style="max-width:20ch;margin:0 auto;"><span class="hero__l1">Pas besoin de crier pour être vu.</span><br>Devenez une <span class="hl">évidence</span> pour votre public.</p>
-  </div>
+<section class="contact" id="contact">
+<div class="formes" aria-hidden="true"><div class="forme forme--rond"></div><div class="forme forme--feuille"></div></div>
+<h2>Parlons de vos ambitions.</h2>
+<div class="btns" style="margin-top:12px">
+<a class="btn btn--navy" href="https://zcal.co/agence-curcuma" rel="noopener">Prenons un café</a>
+<a class="btn btn--contour" href="mailto:eve@agence-curcuma.ch">Écrire à Eve</a>
+</div>
 </section>
 </main>
-
-<!-- ============================ FOOTER ============================ -->
-<footer class="ftr">
-  <div class="wrap">
-    <!-- ======================================================================
-         NAP (Nom · Adresse · Téléphone) — bloc décisif pour le référencement
-         local. Ces coordonnées doivent rester STRICTEMENT IDENTIQUES à celles
-         de la fiche Google Business Profile (même orthographe, même format,
-         même abréviation). Toute divergence affaiblit le signal local.
-         ====================================================================== -->
-    <div class="ftr-grid">
-      <div>
-        <img src="curcuma-v2/images/logo-curcuma-yellow.png" alt="Agence Curcuma" width="500" height="150" loading="lazy" decoding="async" />
-        <p style="max-width:38ch;">Conseil en <strong>stratégie marketing</strong> dans le Jura, pour les entreprises de Suisse romande qui comptent sur le bouche-à-oreille.</p>
-      </div>
-      <div>
-        <h4>Nous contacter</h4>
-        <address style="font-style:normal;line-height:1.9;">
-          <span style="display:block;">Agence Curcuma – Eve Schaller</span>
-            <span style="display:block;">MYA Coworking, Au Bévan 11a</span>        
-                         <span style="display:block;">2852 Courtételle, Suisse</span>
-          <a href="tel:+41795828437">+41 79 582 84 37</a>
-          <a href="mailto:eve@agence-curcuma.ch">eve@agence-curcuma.ch</a>
-          <a href="https://www.linkedin.com/in/eveschaller/" target="_blank" rel="noopener">LinkedIn / Eve Schaller</a>
-        </address>
-      </div>
-    </div>
-    <div class="ftr-bot">
-      <span>© <span id="yr"></span> Agence Curcuma / écouter, connecter, croître.</span>
-      <span>Jura / Suisse romande / <a href="mentions-legales.html" style="display:inline;">Mentions légales &amp; confidentialité</a></span>
-    </div>
-  </div>
-</footer> <button class="totop" id="totop" type="button" aria-label="Remonter en haut de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-
+<footer class="pied">
+<div class="pied__haut">
+<div>
+<img src="curcuma-v2/images/logo-curcuma-seul-jaune.png" alt="Curcuma" width="459" height="66" loading="lazy" />
+<p>L'intelligence du terrain. L'audace des idées.</p>
+</div>
+<nav aria-label="Liens secondaires">
+<a href="https://www.linkedin.com/in/eveschaller/" rel="noopener">LinkedIn</a>
+<a href="index.html#contact">Contact</a>
+<a href="formations.html">Formations</a>
+<a href="mentions-legales.html">Mentions légales</a>
+<a href="conditions-generales.html">Conditions générales</a>
+</nav>
+</div>
+<div class="pied__bas">
+<span>© <span class="annee">2026</span> Agence Curcuma / Conseil en stratégie marketing</span>
+<span>Courtételle, Jura / Suisse romande</span>
+</div>
+</footer>
+<button class="haut" type="button" aria-label="Remonter en haut de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 (function(){
-  var hdr=document.getElementById('hdr');
-  var logo=document.getElementById('brand-logo');
-  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
-  var navOpen=false;
+  var b=document.querySelector('.haut');
+  function s(){b.classList.toggle('visible',window.scrollY>500);}
+  window.addEventListener('scroll',s,{passive:true});s();
+  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  [].forEach.call(document.querySelectorAll('.annee'),function(e){e.textContent=new Date().getFullYear();});
+})();
+</script>
+<script>
+(function(){
+  /* Ruban : arrêt de l'animation si l'utilisateur préfère moins de mouvement */
+  var mq=matchMedia('(prefers-reduced-motion: reduce)');
+  var svg=document.querySelector('.ruban svg');
+  function rm(){ if(svg&&svg.pauseAnimations){ mq.matches?svg.pauseAnimations():svg.unpauseAnimations(); } }
+  rm(); if(mq.addEventListener)mq.addEventListener('change',rm);
 
-  /* Logo jaune dès que le fond derrière lui est bleu marine : au défilement,
-     mais aussi quand le menu mobile est ouvert. */
-  function paintLogo(){
-    logo.src=(navOpen||window.scrollY>40)?'curcuma-v2/images/logo-curcuma-yellow.png':'curcuma-v2/images/logo-curcuma-navy.png';
-  }
-  function onScroll(){
-    /* Menu ouvert : l'état du header est gelé. Sans ce garde-fou, le défilement
-       réintroduit la classe « scrolled » et son flou sous le menu ouvert. */
-    if(navOpen)return;
-    hdr.classList.toggle('scrolled',window.scrollY>40);
-    paintLogo();
-  }
-  function setNav(open){
-    if(open===navOpen)return;
-    navOpen=open;
-    nav.classList.toggle('open',open);
-    hdr.classList.toggle('nav-open',open);
-    document.documentElement.classList.toggle('nav-lock',open);
-    document.body.classList.toggle('nav-lock',open);
-    burger.setAttribute('aria-expanded',String(open));
-    if(open)paintLogo(); else onScroll();   /* à la fermeture, on resynchronise */
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll(); var totop=document.getElementById('totop'); if(totop){window.addEventListener('scroll',function(){totop.classList.toggle('show',window.scrollY>400);},{passive:true}); totop.addEventListener('click',function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'});});}
+  /* Liens du menu qui ouvrent une barre dépliable */
+  function ouvre(id){var d=document.getElementById(id);if(d){d.open=true;}}
+  [].forEach.call(document.querySelectorAll('[data-ouvre]'),function(a){
+    a.addEventListener('click',function(){ouvre(a.getAttribute('data-ouvre'));});
+  });
+  if(location.hash){var h=location.hash.slice(1);if(/^barre-/.test(h))ouvre(h);}
 
-  burger.addEventListener('click',function(){setNav(!navOpen);});
-  nav.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navOpen)setNav(false);});
-
-  document.getElementById('yr').textContent=new Date().getFullYear();
-
-  var els=[].slice.call(document.querySelectorAll('[data-a]'));
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
-    els.forEach(function(el){el.classList.add('vis');});
-  }else{
-    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-    els.forEach(function(el){io.observe(el);});
+  /* Témoignages */
+  var T=[
+    {q:"J'ai mandaté Eve pour un sondage auprès des 17-25 ans jurassiens. Après une séance de pilotage, je lui ai laissé la communication et le calendrier. Une belle collaboration sur 12 mois. Je recommande vivement.",n:'Olivier Léchenne',r:'Agent général, La Mobilière, Agence générale du Jura'},
+    {q:"Eve a rapidement compris les enjeux et la finalité de notre projet. Attentive, pragmatique et pro-active, elle a fédéré une équipe pluridisciplinaire. J'ai apprécié la qualité de l'output et son engagement. Merci !",n:'David Wahli',r:'Agent général, La Mobilière Moutier / St-Imier'},
+    {q:"Eve est une personnalité très créative, qui fait des propositions concrètes et les met en œuvre dans les délais. Je la recommande vivement.",n:'Manon Delisle',r:'Responsable projets Relations partenaires, Promotion Santé Suisse'},
+    {q:"Eve nous a proposé un projet entièrement sur mesure et a su s'entourer des bonnes personnes pour mettre en place une collaboration efficace, répondant à l'ensemble de nos besoins. À l'écoute, dynamique et force de proposition, elle a su comprendre nos attentes et coordonner les différentes compétences nécessaires à la réussite du projet. Un grand merci à Eve pour cette belle collaboration !",n:'Céline Jolidon',r:'Directrice, OrTra jurassienne santé-social'}
+  ];
+  var i=0,zone=document.getElementById('t-zone'),num=document.getElementById('t-num'),pts=document.getElementById('t-points');
+  T.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Témoignage '+(k+1));b.addEventListener('click',function(){montre(k);});pts.appendChild(b);});
+  function montre(k){
+    i=(k+T.length)%T.length;var t=T[i];
+    zone.innerHTML='';
+    var f=document.createElement('figure');
+    var bq=document.createElement('blockquote');bq.textContent=t.q;if(t.q.length>300)bq.className='long';
+    var fc=document.createElement('figcaption');
+    fc.innerHTML='<span class="nom"></span><span class="role"></span>';
+    fc.children[0].textContent=t.n;fc.children[1].textContent=t.r;
+    f.appendChild(bq);f.appendChild(fc);zone.appendChild(f);
+    num.textContent=('0'+(i+1)).slice(-2);
+    [].forEach.call(pts.children,function(b,j){b.setAttribute('aria-current',String(j===i));});
   }
+  document.getElementById('t-prec').addEventListener('click',function(){montre(i-1);});
+  document.getElementById('t-suiv').addEventListener('click',function(){montre(i+1);});
+  montre(0);
 })();
 </script>
 </body>

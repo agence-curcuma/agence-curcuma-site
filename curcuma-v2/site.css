@@ -1,0 +1,133 @@
+/* =====================================================================
+   Agence Curcuma : feuille de style commune (refonte 2027, « Le Magazine »)
+   Polices : Anton (titres), Barlow (texte), Archivo (menus)
+   Couleurs : navy #14213d, jaune #f2ff49, rose #ff3ea5,
+              framboise #c0126a (petits textes), lavande #c9a7ff, grège #f3f0ea
+   ===================================================================== */
+:root{
+  --navy:#14213d; --jaune:#f2ff49; --rose:#ff3ea5; --framboise:#c0126a;
+  --lavande:#c9a7ff; --grege:#f3f0ea; --grege-2:#e4dfd5; --ligne-navy:#3a4a72;
+  --titre:'Anton',Impact,sans-serif; --texte:'Barlow',system-ui,sans-serif; --menu:'Archivo',system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,48px);
+  --max:1280px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grege);color:var(--navy);font-family:var(--texte);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:hover{color:var(--rose)}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.rose{color:var(--rose)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--jaune);color:var(--navy);padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* Grain */
+.grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;opacity:.18;mix-blend-mode:multiply}
+
+/* ---------- En-tête ---------- */
+.entete{padding:clamp(24px,4vw,44px) var(--pad) 0}
+.entete__logo{display:flex;justify-content:center;padding-bottom:clamp(20px,3vw,36px)}
+.entete__logo img{height:clamp(28px,4vw,40px);width:auto}
+.menu{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);padding:12px 0;font-family:var(--menu);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.menu a{text-decoration:none;transition:color .25s ease}
+.menu a:hover{color:var(--rose)}
+.menu .num{color:var(--rose);margin-right:6px}
+@media (max-width:760px){
+  .menu{justify-content:center;gap:8px 18px;font-size:12px}
+}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-block;text-decoration:none;font-family:var(--titre);font-size:18px;letter-spacing:.05em;text-transform:uppercase;padding:16px 28px;border:2px solid transparent;transition:transform .25s ease;cursor:pointer;line-height:1.2;text-align:center}
+.btn:hover{transform:translateY(-3px)}
+.btn--jaune{background:var(--jaune);color:var(--navy);border-color:var(--jaune)}
+.btn--jaune:hover{color:var(--navy)}
+.btn--navy{background:var(--navy);color:var(--jaune);border-color:var(--navy)}
+.btn--navy:hover{color:var(--jaune)}
+.btn--contour{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn--contour-jaune{background:transparent;color:var(--jaune);border-color:var(--jaune)}
+.btn--contour-jaune:hover{color:var(--jaune)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* ---------- Étiquettes ---------- */
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font-size:15px;font-weight:700;line-height:1.3}
+.tag--plein{background:var(--jaune);color:var(--navy);border-color:var(--jaune)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- Formes décoratives ---------- */
+.formes{display:flex;flex-direction:column;gap:16px}
+.forme{width:var(--t,170px);height:var(--t,170px);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.forme:hover{transform:rotate(-12deg) scale(1.06)}
+.forme--rond{border-radius:50%;background:var(--jaune)}
+.forme--feuille{border-radius:40% 0 40% 0;background:var(--lavande)}
+
+/* ---------- Barres dépliables ---------- */
+.barres{display:flex;flex-direction:column;gap:3px;background:var(--grege);padding:3px 0}
+.barre{background:var(--rose);scroll-margin-top:16px}
+.barre>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--pad);font-family:var(--titre);font-size:clamp(22px,2.6vw,30px);line-height:1.15;text-transform:uppercase;cursor:pointer;color:var(--navy);transition:color .3s ease}
+.barre>summary::-webkit-details-marker{display:none}
+.barre>summary:hover{color:#fff}
+.barre>summary .fl{display:inline-block;transition:transform .3s ease;flex:none}
+.barre[open]>summary .fl{transform:rotate(90deg)}
+.barre__contenu{background:var(--grege);animation:deroule .35s ease}
+@keyframes deroule{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ---------- Titres ---------- */
+.t-xl{font-size:clamp(44px,6vw,80px);line-height:1.02}
+.t-l{font-size:clamp(38px,5vw,68px);line-height:1.08}
+.t-m{font-size:clamp(30px,3.6vw,48px);line-height:1.05}
+.maj{text-transform:uppercase}
+.contour-grege{-webkit-text-stroke:4px var(--grege);paint-order:stroke fill}
+.contour-lavande{-webkit-text-stroke:6px var(--lavande);paint-order:stroke fill}
+.contour-navy{-webkit-text-stroke:4px var(--navy);paint-order:stroke fill}
+.surtitre{font-size:20px;font-weight:700}
+
+/* ---------- Pied de page ---------- */
+.pied{background:var(--navy);color:var(--grege);padding:72px var(--pad) 40px}
+.pied__haut{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;max-width:var(--max);margin:0 auto}
+.pied__haut img{height:44px;width:auto}
+.pied__haut p{font-size:20px;line-height:1.5;margin-top:20px}
+.pied nav{display:flex;gap:12px 28px;flex-wrap:wrap;font-family:var(--menu);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.pied nav a{text-decoration:none;color:var(--grege)}
+.pied nav a:hover{color:var(--rose)}
+.pied__bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1.5px solid var(--ligne-navy);margin:48px auto 0;padding-top:24px;font-size:15px;color:#d9deea;max-width:var(--max)}
+
+/* ---------- Haut de page ---------- */
+.haut{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;border:0;background:var(--navy);color:var(--jaune);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:50}
+.haut.visible{opacity:1;pointer-events:auto}
+.haut svg{width:22px;height:22px}
+
+/* ---------- Pages légales ---------- */
+.legal-hero{position:relative;padding:clamp(56px,8vw,96px) var(--pad) clamp(40px,6vw,72px)}
+.legal-hero .wrap{padding:0;display:flex;flex-direction:column;gap:22px;max-width:1100px}
+.legal-hero h1{font-size:clamp(52px,8vw,104px);line-height:.98;max-width:900px}
+.legal-hero .intro{font-size:clamp(18px,2vw,22px);line-height:1.5;max-width:720px}
+.legal-hero .formes{position:absolute;right:7%;top:96px}
+.legal-corps{padding:0 var(--pad) clamp(72px,10vw,120px)}
+.legal-corps>.wrap{padding:0;max-width:1100px;display:flex;flex-direction:column}
+.carte-navy{align-self:flex-start;background:var(--navy);color:var(--grege);padding:28px 32px;box-shadow:10px 10px 0 var(--lavande);font-size:18px;line-height:1.6}
+.carte-navy a{color:var(--grege)}
+.carte-navy strong{color:var(--jaune)}
+.art{display:grid;grid-template-columns:120px minmax(0,1fr);gap:32px;padding:40px 0;border-top:2px solid var(--navy)}
+.art__num{font-family:var(--titre);font-size:56px;line-height:1;color:var(--rose)}
+.art__corps{display:flex;flex-direction:column;gap:16px;max-width:800px;font-size:18px;line-height:1.65}
+.art__corps h2{font-size:clamp(28px,3vw,40px);line-height:1.05;text-transform:uppercase;margin-bottom:4px}
+.art__corps h3{font-family:var(--texte);font-weight:700;font-size:21px;margin-top:12px}
+.art__corps ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.encadre-jaune{background:var(--jaune);padding:24px 28px;display:flex;flex-direction:column;gap:12px}
+.tableau{width:100%;border-collapse:collapse;font-size:17px}
+.tableau th{text-align:left;background:var(--navy);color:var(--grege);padding:14px 18px}
+.tableau td{padding:14px 18px;border-bottom:1.5px solid var(--navy);vertical-align:top}
+@media (max-width:900px){
+  .legal-hero .formes{display:none}
+  .art{grid-template-columns:1fr;gap:12px;padding:32px 0}
+  .art__num{font-size:44px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
