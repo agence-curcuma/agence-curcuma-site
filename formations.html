@@ -558,6 +558,14 @@
     me.addEventListener('click',function(e){if(e.target.closest('a'))ferme();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')ferme();});
   }
+  var en=document.querySelector('.entete'),dernier=window.scrollY;
+  if(en){window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(me&&me.classList.contains('ouvert')){dernier=y;return;}
+    if(y>dernier+6&&y>140){en.classList.add('cache');}
+    else if(y<dernier-6||y<=140){en.classList.remove('cache');}
+    dernier=y;
+  },{passive:true});}
 })();
 </script>
 <script>

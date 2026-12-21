@@ -166,3 +166,7 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
 .bande-lien:hover{color:var(--jaune)}
 .bande-lien .ar{display:inline-block;width:.9em;height:.9em;margin-left:.35em;vertical-align:-.1em;transition:transform .25s ease}
 .bande-lien:hover .ar{transform:translateX(6px)}
+
+/* En-tête collant : disparaît quand on descend, réapparaît dès qu'on remonte */
+.entete{position:sticky;top:0;z-index:40;background:var(--grege);transition:transform .3s ease}
+.entete.cache{transform:translateY(-100%)}
