@@ -600,10 +600,17 @@ function notifierAdmin_(sujet, corps) {
     MailApp.sendEmail({
       to      : CONFIG.ADMIN_EMAIL,
       subject : '[Curcuma] ' + sujet,
-      body    : corps,
+      body    : corps + lienTableau_(),
       name    : CONFIG.EXPEDITEUR_NOM
     });
   } catch (e) { /* une notification perdue ne doit jamais casser une inscription */ }
+}
+
+/** Lien vers le tableau des inscriptions, ajouté au bas des notifications. */
+function lienTableau_() {
+  try {
+    return '\n\nToutes les inscriptions : ' + SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  } catch (e) { return ''; }
 }
 
 /** Envoi générique. */

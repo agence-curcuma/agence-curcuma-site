@@ -935,8 +935,15 @@ function emailExpiration_(l) {
 function notifierAdmin_(sujet, corps) {
   if (!CONFIG.ADMIN_EMAIL) return;
   try {
-    MailApp.sendEmail({ to: CONFIG.ADMIN_EMAIL, subject: '[Atelier IA] ' + sujet, body: corps, name: 'Inscriptions Atelier IA' });
+    MailApp.sendEmail({ to: CONFIG.ADMIN_EMAIL, subject: '[Atelier IA] ' + sujet, body: corps + lienTableau_(), name: 'Inscriptions Atelier IA' });
   } catch (e) {}
+}
+
+/** Lien vers le tableau des inscriptions, ajouté au bas des notifications. */
+function lienTableau_() {
+  try {
+    return '\n\nToutes les inscriptions : ' + SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  } catch (e) { return ''; }
 }
 
 function envoyer_(to, sujet, corps, pj) {
