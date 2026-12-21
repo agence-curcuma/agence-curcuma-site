@@ -131,3 +131,10 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Flèche des boutons (la police Anton n'a pas de flèche) */
+.btn .ar{display:inline-block;width:1em;height:1em;margin-left:.45em;vertical-align:-.14em;transition:transform .25s ease}
+.btn:hover .ar{transform:translateX(4px)}
+.btn--bord{border-color:var(--navy)}
+.ar--g{margin-left:0;margin-right:.45em}
+.btn--yellow .ar,.lien .ar{display:inline-block;width:1em;height:1em;margin-left:.45em;vertical-align:-.14em}
