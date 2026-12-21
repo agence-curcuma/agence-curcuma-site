@@ -56,8 +56,8 @@ var CONFIG = {
   IBAN     : 'CH04 0840 1000 0785 4260 0',
   CREANCIER: {
     nom: 'Agence Curcuma - Eve Schaller',
-    rue: 'Place de la Gare', numero: '12',
-    npa: '2800', localite: 'Delémont', pays: 'CH'
+    rue: 'Au Bévan', numero: '11a',
+    npa: '2852', localite: 'Courtételle', pays: 'CH'
   },
   MENTION_TVA : 'Agence Curcuma n\'est pas assujettie à la TVA.',
   PREFIXE_FACTURE : 'JIA',
