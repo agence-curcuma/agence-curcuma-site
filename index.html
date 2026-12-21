@@ -43,6 +43,20 @@
 .intro p{max-width:680px;font-size:clamp(17px,1.6vw,20px);line-height:1.55}
 .intro strong{color:#fff}
 @media (max-width:760px){.hero__geant{font-size:clamp(64px,19vw,110px)}.hero__photo{margin-top:-34px;width:min(240px,58vw)}.intro{margin-top:-170px;padding-top:210px}}
+/* Accueil centré sur le client */
+.intro h2{text-transform:none;line-height:1.12}
+.intro h2 span{display:block;margin-top:.15em}
+.scene{display:flex;flex-direction:column;gap:14px;margin:6px 0 14px}
+.intro .coupable{max-width:900px;font-family:var(--titre);font-size:clamp(28px,3.4vw,46px);line-height:1.18;color:var(--jaune)}
+.intro .scene p{font-size:17px;line-height:1.55;font-weight:500}
+.intro .coupable span{display:block}
+.situations .liste{margin-top:24px}
+.situations .ligne h3{text-transform:none;line-height:1.12}
+.intro h2,.coupable,.intro p,.avant h2{text-wrap:balance}
+.avant{padding:clamp(72px,9vw,120px) 0}
+.avant .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end}
+.avant__suite{display:flex;flex-direction:column;align-items:flex-start;gap:24px;font-size:20px;line-height:1.55}
+@media (max-width:900px){.avant .wrap{grid-template-columns:1fr;gap:28px}}
 /* Ruban */
 .ruban{position:relative;z-index:2;height:clamp(100px,16.67vw,240px);margin-top:-2px;background:linear-gradient(var(--navy) 0 50%,transparent 50% 100%)}
 .ruban svg{position:absolute;inset:0;width:100%;height:100%}
@@ -243,8 +257,8 @@
 <header class="entete">
 <div class="entete__logo"><span></span><a class="entete__marque" href="index.html" aria-label="Agence Curcuma, accueil"><img src="curcuma-v2/images/logo-curcuma-seul-navy.png" alt="Curcuma" width="459" height="66" /></a><a class="btn btn--navy entete__btn" href="formations.html">Les formations Curcuma</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div>
 <nav class="menu" id="menu" aria-label="Menu principal">
-<a href="#barre-offres" data-ouvre="barre-offres"><span class="num">01</span>Offres</a>
-<a href="#barre-travail" data-ouvre="barre-travail"><span class="num">02</span>Approche</a>
+<a href="#barre-travail" data-ouvre="barre-travail"><span class="num">01</span>Approche</a>
+<a href="#barre-offres" data-ouvre="barre-offres"><span class="num">02</span>Offres</a>
 <a href="#a-propos"><span class="num">03</span>À propos</a>
 <a href="#temoignages"><span class="num">04</span>Témoignages</a>
 <a href="#contact"><span class="num">05</span>Contact</a>
@@ -258,11 +272,15 @@
 </section>
 
 <section class="intro">
-<h2>Le marketing ne commence <span>pas par la communication.</span></h2>
-<p>Toute entreprise existe parce qu'elle répond à un besoin. Mais ces besoins évoluent, les habitudes changent et de nouvelles possibilités apparaissent.</p>
-<p>Chez Curcuma, je reviens à ces fondations. J'étudie les comportements humains, les motivations et les habitudes de vos publics pour identifier ce que votre entreprise pourrait faire <strong>autrement, mieux ou de complètement nouveau.</strong></p>
-<p><strong>Une approche issue des méthodes d'innovation, appliquée à la stratégie marketing.</strong></p>
-<a class="btn btn--jaune" href="#barre-travail" data-ouvre="barre-travail" style="margin-top:8px">Découvrir l'approche</a>
+<h2>Vous communiquez. <span>Et en face, rien ne bouge ?</span></h2>
+<div class="scene">
+<p>Vous étiez présent à cet événement. Votre dernière campagne a eu pas mal de vues. Et votre logo était pourtant bien visible, au bord du terrain de foot.</p>
+<p>Mais quand on vous demande ce que ça a rapporté, vous n'avez pas de réponse.</p>
+<p>Alors vous recommencez l'année suivante, en variant un peu la stratégie, en espérant que cette fois, ça prenne.</p>
+</div>
+<p class="coupable"><span>Vous communiquez suffisamment.</span> <span>Mais vous communiquez <em>à l'aveugle.</em></span></p>
+<p>J'aide les entreprises qui vivent de la confiance et du bouche-à-oreille à découvrir <strong>ce qui décide vraiment leurs clients</strong>, avant d'investir un franc de plus.</p>
+<a class="btn btn--jaune" href="https://zcal.co/agence-curcuma" target="_blank" rel="noopener" style="margin-top:8px">En parler avec Eve</a>
 </section>
 
 <div class="ruban" aria-hidden="true">
@@ -275,49 +293,27 @@
 
 <section class="situations">
 <div class="wrap">
-<h2 class="t-l contour-lavande">Vous avez probablement plus d'opportunités que vous ne le pensez.</h2>
-<p class="sous">Encore faut-il savoir où chercher.</p>
-<p class="aimeriez">Vous aimeriez…</p>
+<h2 class="t-l contour-lavande">Où est-ce que ça coince, chez vous ?</h2>
 <div class="liste">
-<div class="ligne"><h3>Conquérir un nouveau marché</h3><p>Des clients qui ne pensent pas encore à vous. Ou pire, qui pensent systématiquement à votre concurrent.</p></div><div class="ligne"><h3>Révéler le potentiel d'une offre</h3><p>Vous êtes convaincu de sa valeur. Manifestement, tout le monde ne partage pas encore votre enthousiasme.</p></div><div class="ligne"><h3>Devenir le choix évident</h3><p>Créer une expérience client dont on parle, renforcer la préférence pour votre entreprise et donner de bonnes raisons de vous recommander.</p></div><div class="ligne"><h3>Inventer votre prochain relais de croissance</h3><p>Vous n'avez pas nécessairement de problème. Vous avez simplement la conviction qu'il est possible de faire encore mieux.</p></div>
+<div class="ligne"><h3>Un public vous échappe.</h3><p>Vous savez qu'il est là. Il va chez votre concurrent, et vous ne savez pas pourquoi.</p></div>
+<div class="ligne"><h3>Votre offre est bonne, mais elle ne prend pas.</h3><p>Vos clients actuels l'apprécient. Les autres passent à côté.</p></div>
+<div class="ligne"><h3>On vous recommande, mais au hasard.</h3><p>Le bouche-à-oreille vous fait vivre, et vous n'avez aucune prise dessus.</p></div>
+<div class="ligne"><h3>Vous faites comme vos concurrents.</h3><p>Mêmes canaux, mêmes messages. Vous sentez qu'il y a autre chose à tenter.</p></div>
+</div>
+</div>
+</section>
+
+<section class="avant">
+<div class="wrap">
+<h2 class="t-l">Avant de refaire votre site, de lancer une campagne ou de sponsoriser <span class="rose">un énième événement.</span></h2>
+<div class="avant__suite">
+<p>Allons voir ce que vos clients vivent vraiment : pourquoi ils vous choisissent, ce qui déclenche leur décision, ce qui pourrait les faire changer d'habitudes.</p>
+<a class="btn btn--navy" href="#barre-travail" data-ouvre="barre-travail">Voir comment je travaille</a>
 </div>
 </div>
 </section>
 
 <div class="barres">
-<details class="barre" id="barre-offres">
-<summary><span>Les accompagnements</span><span class="fl" aria-hidden="true">→</span></summary>
-<div class="barre__contenu">
-<section class="offres" aria-label="Les accompagnements">
-<div class="offres__photo"><img src="curcuma-v2/images/bottes-cowboy.jpg" alt="Une paire de bottes de cowboy noires brodées" width="900" height="1599" loading="lazy" /></div>
-<div class="offres__texte">
-<h2 class="t-l maj contour-grege">Trois façons de<br><span class="rose">travailler ensemble.</span></h2>
-<p class="accroche">Trois cadres de collaboration. Une méthode commune. Des solutions propres à chaque entreprise.</p>
-<p class="intro-o">Le format de notre collaboration dépend de vos ambitions, de vos ressources internes et de la place que vous souhaitez prendre dans la démarche.</p>
-<div class="offre-liste">
-<article class="offre">
-<div class="offre__haut"><h3><span class="rose">01</span>L'analyse stratégique</h3><span class="tag">2 à 3 mois</span></div>
-<p class="promesse">Identifier les opportunités qui méritent votre investissement.</p>
-<p class="desc">Je mène l'investigation sur le terrain et explore les comportements de vos publics. Vous repartez avec des priorités claires et un plan d'action argumenté.</p>
-<p class="signature">Moins de suppositions. Des décisions mieux éclairées.</p>
-</article><article class="offre">
-<div class="offre__haut"><h3><span class="rose">02</span>L'accompagnement hybride</h3><span class="tag">6 à 12 mois</span></div>
-<p class="promesse">Faire avancer vos projets tout en développant votre expertise interne.</p>
-<p class="desc">Vous avancez sur vos propres enjeux marketing avec ma méthodologie, mes outils et des séances de coaching régulières.</p>
-<p class="signature">Vous ne gagnez pas seulement des réponses. Vous apprenez à les trouver.</p>
-</article><article class="offre">
-<div class="offre__haut"><h3><span class="rose">03</span>L'accompagnement intégré</h3><span class="tag">6 à 12 mois</span></div>
-<p class="promesse">Donner vie à vos ambitions, de l'investigation au déploiement.</p>
-<p class="desc">J'intègre votre équipe le temps d'un projet stratégique. Ensemble, nous explorons les opportunités, concevons des solutions, les expérimentons et les déployons.</p>
-<p class="signature">Un regard extérieur, avec les pieds à l'intérieur.</p>
-</article>
-</div>
-<div><a class="btn btn--jaune btn--bord" href="#contact">Parlons de vos ambitions<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8"/></svg></a></div>
-</div>
-</section>
-</div>
-</details>
-
 <details class="barre" id="barre-travail">
 <summary><span>Comment je travaille</span><span class="fl" aria-hidden="true">→</span></summary>
 <div class="barre__contenu">
@@ -328,10 +324,8 @@
 <h2 class="t-l">Je préfère <span class="rose">les bonnes questions</span> aux réponses toutes faites.</h2>
 </div>
 <div class="col-texte">
-<p><strong>Avant de refaire votre site, de lancer une campagne ou de sponsoriser un énième événement.</strong></p>
 <p>Quelles opportunités n'avez-vous pas encore explorées ? Quels comportements pourriez-vous faire évoluer ? Avec qui pourriez-vous collaborer ? Que pourriez-vous faire que personne ne fait encore sur votre marché ?</p>
 <p><strong>C'est là que j'interviens.</strong></p>
-<p>Je pars de ce que vos clients vivent vraiment : pourquoi ils vous choisissent, ce qui déclenche leur décision, ce qui pourrait les faire changer d'habitudes.</p>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:32px">
@@ -383,6 +377,39 @@
 </section>
 </div>
 </details>
+
+<details class="barre" id="barre-offres">
+<summary><span>Les accompagnements</span><span class="fl" aria-hidden="true">→</span></summary>
+<div class="barre__contenu">
+<section class="offres" aria-label="Les accompagnements">
+<div class="offres__photo"><img src="curcuma-v2/images/bottes-cowboy.jpg" alt="Une paire de bottes de cowboy noires brodées" width="900" height="1599" loading="lazy" /></div>
+<div class="offres__texte">
+<h2 class="t-l maj contour-grege">Trois façons de<br><span class="rose">travailler ensemble.</span></h2>
+<p class="accroche">Trois cadres de collaboration. Une méthode commune. Des solutions propres à chaque entreprise.</p>
+<p class="intro-o">Le format de notre collaboration dépend de vos ambitions, de vos ressources internes et de la place que vous souhaitez prendre dans la démarche.</p>
+<div class="offre-liste">
+<article class="offre">
+<div class="offre__haut"><h3><span class="rose">01</span>L'analyse stratégique</h3><span class="tag">2 à 3 mois</span></div>
+<p class="promesse">Identifier les opportunités qui méritent votre investissement.</p>
+<p class="desc">Je mène l'investigation sur le terrain et explore les comportements de vos publics. Vous repartez avec des priorités claires et un plan d'action argumenté.</p>
+<p class="signature">Moins de suppositions. Des décisions mieux éclairées.</p>
+</article><article class="offre">
+<div class="offre__haut"><h3><span class="rose">02</span>L'accompagnement hybride</h3><span class="tag">6 à 12 mois</span></div>
+<p class="promesse">Faire avancer vos projets tout en développant votre expertise interne.</p>
+<p class="desc">Vous avancez sur vos propres enjeux marketing avec ma méthodologie, mes outils et des séances de coaching régulières.</p>
+<p class="signature">Vous ne gagnez pas seulement des réponses. Vous apprenez à les trouver.</p>
+</article><article class="offre">
+<div class="offre__haut"><h3><span class="rose">03</span>L'accompagnement intégré</h3><span class="tag">6 à 12 mois</span></div>
+<p class="promesse">Donner vie à vos ambitions, de l'investigation au déploiement.</p>
+<p class="desc">J'intègre votre équipe le temps d'un projet stratégique. Ensemble, nous explorons les opportunités, concevons des solutions, les expérimentons et les déployons.</p>
+<p class="signature">Un regard extérieur, avec les pieds à l'intérieur.</p>
+</article>
+</div>
+<div><a class="btn btn--jaune btn--bord" href="#contact">Parlons de vos ambitions<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8"/></svg></a></div>
+</div>
+</section>
+</div>
+</details>
 </div>
 
 <section class="apropos" id="a-propos">
@@ -392,11 +419,10 @@
 <h2>Eve<br>Schaller</h2>
 <p class="devise">Curieuse de profession. Créative par nature.</p>
 <img class="apropos__photo-m" src="curcuma-v2/images/eve-portrait-lavande.jpg" alt="Portrait d'Eve Schaller" width="1024" height="1024" loading="lazy" />
-<p class="mission">« Ma mission est de créer des <span>ponts entre les humains</span> et que chacun·e puisse y trouver un intérêt. »</p>
+<p class="mission">« Le jour où j'ai compris que mon métier n'était pas de pousser de l'information mais de <span>déplacer un comportement</span>, tout a changé. »</p>
 <p>J'ai un faible pour les questions auxquelles personne n'a encore trouvé de réponse, les idées qui sortent un peu du cadre et les collaborations improbables qui finissent par faire beaucoup de sens.</p>
 <p>Mon parcours en sociologie, psychologie et gestion de projets m'a amenée à exercer ce métier sous un angle un peu différent.</p>
-<p class="declic">Le jour où j'ai compris que mon métier n'était pas de pousser de l'information mais de déplacer un comportement, tout a changé.</p>
-<p>Ce qui m'intéresse ? Comprendre les comportements humains, faire émerger de nouvelles opportunités, connecter les bonnes personnes et transformer une idée en quelque chose qui fonctionne réellement.</p>
+<p>Ce que ça change pour vous ? Vous savez enfin pourquoi vos clients vous choisissent, ce qui les fait hésiter, et où mettre votre énergie.</p>
 <p style="font-weight:700">Basée dans le Jura, j'interviens auprès d'entreprises de toute la Suisse romande.</p>
 <div class="btns" style="margin-top:8px">
 <a class="btn btn--jaune" href="https://www.linkedin.com/in/eveschaller/" rel="noopener">On se connecte sur LinkedIn ?<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8"/></svg></a>
@@ -497,8 +523,8 @@
 
   /* Témoignages */
   var T=[
-    {q:"J'ai mandaté Eve pour un sondage auprès des 17-25 ans jurassiens. Après une séance de pilotage, je lui ai laissé la communication et le calendrier. Une belle collaboration sur 12 mois. Je recommande vivement.",n:'Olivier Léchenne',r:'Agent général, La Mobilière, Agence générale du Jura'},
     {q:"Eve a rapidement compris les enjeux et la finalité de notre projet. Attentive, pragmatique et pro-active, elle a fédéré une équipe pluridisciplinaire. J'ai apprécié la qualité de l'output et son engagement. Merci !",n:'David Wahli',r:'Agent général, La Mobilière Moutier / St-Imier'},
+    {q:"J'ai mandaté Eve pour un sondage auprès des 17-25 ans jurassiens. Après une séance de pilotage, je lui ai laissé la communication et le calendrier. Une belle collaboration sur 12 mois. Je recommande vivement.",n:'Olivier Léchenne',r:'Agent général, La Mobilière, Agence générale du Jura'},
     {q:"Eve est une personnalité très créative, qui fait des propositions concrètes et les met en œuvre dans les délais. Je la recommande vivement.",n:'Manon Delisle',r:'Responsable projets Relations partenaires, Promotion Santé Suisse'},
     {q:"Eve nous a proposé un projet entièrement sur mesure et a su s'entourer des bonnes personnes pour mettre en place une collaboration efficace, répondant à l'ensemble de nos besoins. À l'écoute, dynamique et force de proposition, elle a su comprendre nos attentes et coordonner les différentes compétences nécessaires à la réussite du projet. Un grand merci à Eve pour cette belle collaboration !",n:'Céline Jolidon',r:'Directrice, OrTra jurassienne santé-social'}
   ];
