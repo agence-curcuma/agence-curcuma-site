@@ -150,10 +150,8 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
   .entete__logo>span,.entete .entete__btn{display:none}
   .entete__marque{justify-self:start}
   .entete__marque img{height:30px}
-  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:0 11px;border:2px solid var(--navy);background:transparent;cursor:pointer}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:0 11px;border:0;background:transparent;cursor:pointer}
   .burger span{display:block;height:2.5px;background:var(--navy);transition:transform .25s ease,opacity .25s ease}
-  .burger[aria-expanded="true"]{background:var(--navy)}
-  .burger[aria-expanded="true"] span{background:var(--jaune)}
   .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
   .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
   .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
