@@ -50,6 +50,9 @@
 .intro .coupable{max-width:900px;font-family:var(--titre);font-size:clamp(28px,3.4vw,46px);line-height:1.18;color:var(--jaune)}
 .intro .scene p{font-size:17px;line-height:1.55;font-weight:500}
 .intro .coupable span{display:block}
+.btns--duo{justify-content:center;margin-top:8px}
+.btn--ico{display:inline-flex;align-items:center;gap:10px}
+.btn--ico svg{flex:none;width:20px;height:20px}
 .situations .liste{margin-top:24px}
 .situations .ligne h3{text-transform:none;line-height:1.12}
 .intro h2,.coupable,.intro p,.avant h2{text-wrap:balance}
@@ -280,7 +283,10 @@
 </div>
 <p class="coupable"><span>Vous communiquez suffisamment.</span> <span>Mais vous communiquez <em>à l'aveugle.</em></span></p>
 <p>J'aide les entreprises qui vivent de la confiance et du bouche-à-oreille à découvrir <strong>ce qui décide vraiment leurs clients</strong>, avant d'investir un franc de plus.</p>
-<a class="btn btn--jaune" href="https://zcal.co/agence-curcuma" target="_blank" rel="noopener" style="margin-top:8px">En parler avec Eve</a>
+<div class="btns btns--duo">
+<a aria-label="Prenons un café : choisir une date dans mon agenda" class="btn btn--jaune btn--ico" href="https://zcal.co/agence-curcuma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 2.5v5M16 2.5v5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Prenons un café</a>
+<a class="btn btn--contour-jaune btn--ico" href="mailto:eve@agence-curcuma.ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5h19v14.5h-19zM3 5.5l9 7.5 9-7.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Écrire à Eve</a>
+</div>
 </section>
 
 <div class="ruban" aria-hidden="true">
@@ -454,9 +460,9 @@
 <section class="contact" id="contact">
 <div class="formes" aria-hidden="true"><div class="forme forme--rond"></div><div class="forme forme--feuille"></div></div>
 <h2>Parlons de vos ambitions.</h2>
-<div class="btns" style="margin-top:12px">
-<a class="btn btn--navy" href="https://zcal.co/agence-curcuma" rel="noopener">Prenons un café</a>
-<a class="btn btn--contour" href="mailto:eve@agence-curcuma.ch">Écrire à Eve</a>
+<div class="btns btns--duo" style="margin-top:12px">
+<a aria-label="Prenons un café : choisir une date dans mon agenda" class="btn btn--navy btn--ico" href="https://zcal.co/agence-curcuma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 2.5v5M16 2.5v5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Prenons un café</a>
+<a class="btn btn--contour btn--ico" href="mailto:eve@agence-curcuma.ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5h19v14.5h-19zM3 5.5l9 7.5 9-7.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Écrire à Eve</a>
 </div>
 </section>
 <a class="bandeau-formations" href="formations.html">Hey, j'organise aussi des formations professionnelles !<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8"/></svg></a>
