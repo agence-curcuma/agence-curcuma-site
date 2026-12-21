@@ -69,7 +69,7 @@ h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400}
 /* ---------- Barres dépliables ---------- */
 .barres{display:flex;flex-direction:column;gap:3px;background:var(--grege);padding:3px 0}
 .barre{background:var(--rose);scroll-margin-top:16px}
-.barre>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--pad);font-family:var(--titre);font-size:clamp(22px,2.6vw,30px);line-height:1.15;text-transform:uppercase;cursor:pointer;color:var(--navy);transition:color .3s ease}
+.barre>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px max(var(--pad),calc((100% - var(--max)) / 2));font-family:var(--titre);font-size:clamp(22px,2.6vw,30px);line-height:1.15;text-transform:uppercase;cursor:pointer;color:var(--navy);transition:color .3s ease}
 .barre>summary::-webkit-details-marker{display:none}
 .barre>summary:hover{color:#fff}
 .barre>summary .fl{display:inline-block;transition:transform .3s ease;flex:none}
